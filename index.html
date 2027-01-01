@@ -130,8 +130,41 @@ body:not(.reading) nav .reader-ui,.reading nav .shelf-ui{display:none}
 .about .identity{opacity:0}
 .identity{transition:opacity .6s}
 #skip-intro,.cue{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);min-height:44px;padding:0 18px;text-shadow:var(--shade);transition:opacity .7s .3s,visibility .7s .3s;z-index:2}
-.cue i{display:block;width:1px;height:26px;margin:4px auto 0;background:currentColor;transform-origin:top;animation:draw 2.6s ease-in-out 5}
-@keyframes draw{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.cue{
+  bottom:clamp(10px,8vh - 40px,20px);padding:0 12px;
+  font-size:clamp(21px,2.65vh,23px);line-height:1.12;letter-spacing:.02em;
+  -webkit-text-stroke:.24px;color:color-mix(in srgb,var(--type) 75%,white);
+  text-shadow:0 1px 3px #170f08e6,0 0 14px #160b04bd;
+}
+.light-room .cue{color:#341e12;text-shadow:0 1px 2px #fff5d5c4,0 0 12px #fff1c899}
+.cue i{
+  position:relative;display:block;width:2px;height:26px;margin:5px auto 0;
+  background:color-mix(in srgb,currentColor 47%,transparent);border-radius:2px;
+  filter:drop-shadow(0 1px 2px #170d05a6);
+}
+.light-room .cue i{filter:drop-shadow(0 1px 2px #fff6d2ab)}
+.cue i::before{content:"";position:absolute;inset:0;background:currentColor;border-radius:inherit;transform-origin:top}
+.cue i::after{
+  content:"";position:absolute;left:50%;bottom:0;width:6px;height:6px;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateX(-50%) rotate(45deg);
+}
+/* Start a fresh pulse only when the About card has actually landed. */
+@media(prefers-reduced-motion:no-preference){
+  html:not(.loading) .about.landed .cue i::before{animation:scroll-down 2.15s ease-in-out .55s infinite both}
+  html:not(.loading) .about.landed .cue i::after{animation:scroll-tip 2.15s ease-in-out .55s infinite both}
+}
+@keyframes scroll-down{
+  0%{opacity:0;transform:scaleY(.04)}
+  15%{opacity:1}
+  43%{opacity:1;transform:scaleY(1)}
+  74%,100%{opacity:0;transform:translateY(100%) scaleY(0)}
+}
+@keyframes scroll-tip{
+  0%,25%,85%,100%{opacity:.68;transform:translateX(-50%) rotate(45deg)}
+  52%{opacity:1;transform:translate(-50%,3px) rotate(45deg)}
+}
+@media(max-height:620px){.cue{font-size:20px}.cue i{height:18px;margin-top:3px}}
+@media(max-height:480px){.cue{font-size:18px;bottom:3px;min-height:40px}.cue i{height:13px}}
 body:not(.landed) .cue,body:not(.about) .cue,body:not(.about) #skip-intro{opacity:0;visibility:hidden}
 #skip-intro[hidden]{display:none}
 #replay{position:fixed;left:var(--edge);bottom:26px;min-height:44px;font-style:italic;text-shadow:var(--shade);transition:opacity .7s .3s,visibility .7s .3s}
@@ -185,7 +218,6 @@ dialog[data-kind=figure]{width:min(980px,calc(100vw - 32px))}
 .loading .mast,.loading main,.loading #introduction :is(button,.hint){opacity:0;visibility:hidden;pointer-events:none}
 .plain #room{display:none}.plain,.plain body{overflow:auto}
 body.plain{overflow:auto;background:#f3ecdc;color:#29281f}.plain .scroll{display:block;padding:120px 20px}.plain article{display:block!important}.plain .titles,.plain .shelf-controls,.plain .turn-nav,.plain #introduction button,.plain nav{display:none}
-.cue{bottom:20px}
 @media(max-width:720px){.hint{right:0;left:0;text-align:center;bottom:78px}#replay{bottom:14px;font-size:17px}.identity span{display:none}.titles{font-size:30px;top:92px}nav{gap:15px;font-size:18px}.mast{padding-top:12px}.identity a{font-size:25px}nav [data-panel=credits]{display:none}.turn-nav{font-size:17px}#folio{min-width:0}}
 @media(max-width:460px){#replay{padding:0 11px;gap:5px}#skip-intro{font-size:19px;bottom:18px}}
 @media(max-width:395px){#replay{padding:0 8px;gap:3px;left:12px}}
