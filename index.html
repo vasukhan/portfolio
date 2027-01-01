@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en" class="loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vasu Khan — Physics &amp; computation</title>
+<meta name="description" content="Vasu Khan’s portfolio of physics and computation projects. Explore the illustrated books or read each project as an article.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="fonts/EBGaramond-Regular.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="fonts/EBGaramond-Italic.woff2" type="font/woff2" crossorigin>
+<script>
+(function(){
+  var d=document,q=location.search,still=/[?&]still\b/.test(q),pick=window.pick=Math.random();
+  try{if(sessionStorage.getItem('room')==='still')still=true;}catch(e){}
+  if(!still&&!/[?&](q|manual|room)\b/.test(q))try{
+    var g=d.createElement('canvas').getContext('webgl2',{failIfMajorPerformanceCaveat:true}),x=g&&g.getExtension('WEBGL_debug_renderer_info');
+    still=!g||/swiftshader|llvmpipe|softpipe|software|basic render/i.test(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER));
+    if(g){x=g.getExtension('WEBGL_lose_context');x&&x.loseContext();}
+  }catch(e){still=true;}
+  window.still=still;
+  function early(rel,as,list,cors){list.forEach(function(u){var l=d.createElement('link');l.rel=rel;if(as)l.as=as;if(cors)l.crossOrigin='anonymous';l.href=u;d.head.appendChild(l);});}
+  if(still)return early('modulepreload','',['photos-3Y3NKN3M.js']);
+  early('modulepreload','',["room-CRTFRRTI.js"]);
+  early('preload','fetch',["baked/light.webp","textures/buckram-slate.webp","textures/caustic.webp","textures/cookie.webp","textures/grain.webp","textures/leaf-n.webp","textures/leaf.webp","textures/leather-oxblood.webp","textures/linen-green.webp","textures/matte-black.webp","textures/paper.webp","textures/petal.webp","textures/plaster.jpg","textures/walnut.webp","textures/worn-cloth-tan.webp","about/pages.webp"],true);
+  early('preload','image',["about/paper.webp","about/portrait.webp","art/exoplanet-finder/emblem.svg","art/mars-terrain/emblem.svg","art/household-memory/emblem.svg","art/comap-radio-reproducibility/emblem.svg","art/quiet-counts/emblem.svg","art/soft-finger/emblem.svg","art/numerical-methods/emblem.svg","art/market-replay/emblem.svg","art/radio-astronomy/emblem.svg","art/radphot/emblem.svg"].concat(["art/exoplanet-finder/cover.svg","art/mars-terrain/cover.svg","art/household-memory/cover.svg","art/comap-radio-reproducibility/cover.svg","art/quiet-counts/cover.svg","art/soft-finger/cover.svg","art/numerical-methods/cover.svg","art/market-replay/cover.svg","art/radio-astronomy/cover.svg","art/radphot/cover.svg"][Math.floor(pick*10)]));
+})();
+</script>
+<style>
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond-Regular.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"EB Garamond";src:url(fonts/EBGaramond-Italic.woff2) format("woff2");font-style:italic;font-weight:400 600;font-display:swap}
+:root{--type:#f6e4bd;--serif:"EB Garamond",Garamond,"Times New Roman",serif;--edge:clamp(18px,3vw,46px);--shade:0 0 18px #0007,0 1px 2px #0006}
+.light-room{--shade:0 0 16px #fff5,0 1px 1px #fff4}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0a08;color:var(--type);font:19px/1.45 var(--serif);-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:2px}
+.sr,#introduction .about-copy{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#room{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:0}
+.mast{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px var(--edge);text-shadow:var(--shade);pointer-events:none;transition:opacity .7s,color .6s}
+.mast>*{pointer-events:auto}
+.identity{display:flex;align-items:baseline;gap:16px;white-space:nowrap}
+.identity a{font-size:29px;text-decoration:none;letter-spacing:-.02em}
+.identity span{font-style:italic;opacity:.8}
+nav{display:flex;align-items:center;gap:clamp(12px,1.9vw,28px)}
+nav button,.turn-nav button,.shelf-controls button{min-height:44px;text-underline-offset:5px;text-decoration-thickness:1px}
+nav button:hover,.turn-nav button:not(:disabled):hover,.shelf-controls button:not(.open):not(:disabled):hover{text-decoration:underline}
+.icon{width:32px;display:grid;place-items:center}.icon svg{width:23px;height:23px;filter:drop-shadow(0 0 5px #0006)}
+.light-room .icon svg{filter:none}
+.icon[aria-pressed=false]{opacity:.6}.icon[aria-pressed=false] .waves,.icon[aria-pressed=true] .quiet{display:none}
+.titles{position:fixed;top:clamp(74px,11.5vh,132px);left:0;right:0;height:1.3em;font-size:clamp(34px,5.4vh,62px);letter-spacing:-.025em;-webkit-mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);text-shadow:var(--shade);pointer-events:none}
+.titles button{position:absolute;left:50%;top:0;white-space:nowrap;line-height:1.2;will-change:transform;pointer-events:auto}
+.shelf-controls,.turn-nav{position:fixed;inset:auto 0 0;padding:0 var(--edge) 16px;display:flex;justify-content:space-between;align-items:center;text-shadow:var(--shade);transition:opacity .6s,color .6s}
+.shelf-controls button:not(.open){color:#f8ecd2;text-shadow:0 0 14px #000b,0 1px 2px #000a}
+.open{padding:0 26px;border-radius:3px;background:var(--type);color:var(--sky,#222);text-shadow:none;box-shadow:0 1px 0 #fff4 inset,0 6px 18px #0006;transition:transform .18s cubic-bezier(.2,1.6,.4,1),background .6s,color .6s}
+.open:hover{transform:translateY(-1px)}.open:active{transform:translateY(1px) scale(.985)}
+button:disabled{opacity:.5;cursor:default}
+.turn-nav .mid{display:flex;gap:clamp(14px,2.4vw,34px);align-items:center}
+#folio{min-width:8.5em;text-align:center;font-style:italic;font-variant-numeric:oldstyle-nums}
+body:not(.reading) .reader-ui,.reading .shelf-ui,.about .shelf-ui:not(nav .shelf-ui),.about nav .shelf-ui{opacity:0;pointer-events:none;visibility:hidden}
+.shelf-ui,.reader-ui{transition:opacity .5s,visibility .5s,color .6s}
+nav button.shelf-ui{position:relative}
+.reading .identity{opacity:0;visibility:hidden}
+nav .back{position:fixed;left:var(--edge);top:10px}
+body:not(.reading) nav .reader-ui,.reading nav .shelf-ui{display:none}
+.about .identity{opacity:0}
+.identity{transition:opacity .6s}
+#skip-intro,.cue{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);min-height:44px;padding:0 18px;text-shadow:var(--shade);transition:opacity .7s .3s,visibility .7s .3s;z-index:2}
+.cue i{display:block;width:1px;height:26px;margin:4px auto 0;background:currentColor;transform-origin:top;animation:draw 2.6s ease-in-out 5}
+@keyframes draw{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+body:not(.landed) .cue,body:not(.about) .cue,body:not(.about) #skip-intro{opacity:0;visibility:hidden}
+#skip-intro[hidden]{display:none}
+#replay{position:fixed;left:var(--edge);bottom:26px;min-height:44px;font-style:italic;text-shadow:var(--shade);transition:opacity .7s .3s,visibility .7s .3s}
+body:not(.landed) #replay,body:not(.about) #replay{opacity:0;visibility:hidden}
+.hint{position:fixed;right:var(--edge);bottom:26px;margin:0;font-style:italic;text-shadow:var(--shade);transition:opacity .6s;pointer-events:none}
+.heard .hint,body:not(.about) .hint,.landed .hint{opacity:0}
+/* An open book takes the window; its controls move into the wood on either side. */
+.reading .mast{padding-top:10px}.reading .turn-nav{padding-bottom:4px}
+.rails.reading:not(.text-only){--edge:20px}
+.rails.reading:not(.text-only) nav{gap:12px}
+.rails.reading:not(.text-only) .turn-nav{inset:0;padding:0;display:block;pointer-events:none}
+.rails.reading:not(.text-only) .turn-nav button{pointer-events:auto}
+.rails.reading:not(.text-only) .turn-nav>button{position:absolute;top:50%;transform:translateY(-50%);min-height:88px}
+.rails.reading:not(.text-only) .turn-nav>[data-dir="-1"]{left:var(--edge)}.rails.reading:not(.text-only) .turn-nav>[data-dir="1"]{right:var(--edge)}
+.rails.reading:not(.text-only) .mid{position:absolute;inset:auto var(--edge) 10px;display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:0;align-items:center}
+.rails.reading:not(.text-only) #folio{grid-area:1/1;min-width:0;text-align:left;font-size:17px;opacity:.85}.rails.reading:not(.text-only) #folio span{display:none}
+.rails.reading:not(.text-only) [data-action=toc]{grid-area:2/1;justify-self:start}.rails.reading:not(.text-only) [data-action=mode]{grid-area:2/2}
+.scroll{display:none}
+.reading:not(.text-only) :is(.mast,.turn-nav){color:#f6ead0;--shade:0 0 14px #000a,0 1px 2px #0009}
+.text-only .scroll{display:block;position:fixed;inset:0;overflow:auto;padding:104px 20px 110px;background:#f3ecdc;color:#29281f;z-index:1}
+.text-only .mast,.text-only .turn-nav{z-index:2;color:#29281f;text-shadow:none;background:#f3ecdc}
+.text-only .turn-nav>button,.text-only #folio{visibility:hidden}
+article{max-width:34em;margin:auto;font-size:20px;line-height:1.5}
+.article-head .subject{font-style:italic;color:#6b6652}
+h1{font:400 clamp(40px,6vw,60px)/1.05 var(--serif);letter-spacing:-.025em;margin:.2em 0 .5em}
+article h2{font:400 32px/1.2 var(--serif);margin:2.2em 0 .6em;border-top:1px solid #cfc4a8;padding-top:.8em}
+article h3{font:italic 400 24px/1.25 var(--serif);margin:1.5em 0 .3em}
+article p{margin:.5em 0 .9em}
+figure{margin:1.2em 0}.enlarge{display:block;width:100%;cursor:zoom-in}.artwork{position:relative;display:block}.artwork img{display:block;width:100%;height:auto}.artwork .mask{position:absolute;inset:0;height:100%;opacity:.67;image-rendering:pixelated}.artwork .mask[hidden]{display:none}
+.scene .enlarge,.raster .enlarge{max-width:22em}.scene .artwork{aspect-ratio:1}.scene .artwork img{height:100%}.raster img{image-rendering:pixelated}
+.project-links{display:flex;gap:1.4em}
+dialog{border:0;padding:0;width:min(680px,calc(100vw - 32px));max-height:min(86vh,900px);background:#f5efe0;color:#29281f;box-shadow:0 40px 90px #000a,0 2px 8px #0006;border-radius:2px;overflow:auto}
+dialog::backdrop{background:#0b0806a6;backdrop-filter:blur(7px)}
+dialog>header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:baseline;padding:24px 30px 12px;background:#f5efe0;z-index:1}
+dialog h2{font:400 36px/1.1 var(--serif);letter-spacing:-.02em;margin:0}dialog form button{min-height:44px;font-style:italic}
+dialog [data-body]{padding:0 30px 30px}
+.entry{display:grid;grid-template-columns:2.4em 1fr auto;gap:4px;padding:9px 0;border-top:1px solid #d5cab0;text-decoration:none}.entry b{display:block;font-weight:400;font-size:23px;line-height:1.2}.entry>span:first-child{font-style:italic;padding-top:3px}.entry:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+dialog ul{padding-left:1.1em;margin:.6em 0 0}dialog li{margin:.3em 0}
+dialog[data-kind=figure]{width:min(980px,calc(100vw - 32px))}
+.figure-window{position:relative}.figure-window img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}.figure-window.scene{width:min(100%,62vh);margin:auto;aspect-ratio:1}.figure-window.scene img{position:absolute;inset:0;height:100%;max-height:none;object-fit:fill}.figure-window .mask{opacity:.67;image-rendering:pixelated}.figure-window.raster img{image-rendering:pixelated}.figure-window img[hidden]{display:none}
+.layer-switch{display:flex;gap:20px;justify-content:center;margin-bottom:8px}.layer-switch button{min-height:44px;opacity:.65}.layer-switch [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:5px}.layer-switch[hidden],.terrain-key[hidden]{display:none}
+.terrain-key{display:flex;gap:20px;justify-content:center;margin:12px 0;flex-wrap:wrap}.terrain-key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;background:var(--key)}
+.loading .mast,.loading main,.loading #introduction :is(button,.hint){opacity:0}
+.plain #room{display:none}.plain,.plain body{overflow:auto}
+body.plain{overflow:auto;background:#f3ecdc;color:#29281f}.plain .scroll{display:block;padding:120px 20px}.plain article{display:block!important}.plain .titles,.plain .shelf-controls,.plain .turn-nav,.plain #introduction button,.plain nav{display:none}
+.cue{bottom:20px}
+@media(max-width:720px){.hint{right:0;left:0;text-align:center;bottom:78px}#replay{bottom:14px;font-size:17px}.identity span{display:none}.titles{font-size:30px;top:92px}nav{gap:15px;font-size:18px}.mast{padding-top:12px}.identity a{font-size:25px}nav [data-panel=credits]{display:none}.turn-nav{font-size:17px}#folio{min-width:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:430px){.identity a{font-size:22px}nav{gap:9px;font-size:16.5px}nav .icon{width:28px;padding-left:0;padding-right:0}}
+/* Without a graphics card: photographs of the room, and every project as an article. */
+.shot{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;cursor:pointer}.shot.on{opacity:1}
+@media (max-aspect-ratio:11/10){.still{background:color-mix(in srgb,var(--sky) 78%,#000)}.still .shelf-controls button:not(.open){color:var(--type);text-shadow:none}.shot{top:47%;height:88vw;transform:translateY(-50%);mask-image:linear-gradient(#0000,#000 12% 88%,#0000);-webkit-mask-image:linear-gradient(#0000,#000 12% 88%,#0000)}}
+.still :is(#room,.icon,#skip-intro,#replay,.hint,.turn-nav){display:none}
+.still .titles button{transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .5s}.still .titles .current{opacity:1;pointer-events:auto}
+</style>
+<script id="collection" type="application/json">{"author":"Vasu Khan","books":[{"id":"exoplanet-finder","title":"Exoplanet Finder","palette":{"sky":"#323b27","surround":"#383f29","shade":"#22291a","glow":"#878347","haze":"#1c4441","type":"#f5e498","text":"#efeed8","binding":"#202b20","foil":"#f5e498"},"spineHeight":0.965,"thickness":73,"face":["Exoplanet","Finder"],"numeral":"I","spine":"Exoplanet Finder","material":"linen-green","jacket":"art/exoplanet-finder/cover.svg","emblem":"art/exoplanet-finder/emblem.svg","moved":{"kepler-data/split":"results","methodology/motion":"limitations","methodology/pixels":"limitations","results/quarters":"methodology","limitations/depth":"results","limitations/longer-watch":"methodology","limitations/unmatched":"sources","sources/explore":"sources"}},{"id":"mars-terrain","title":"Mars Rover Segmentation","palette":{"sky":"#3b2219","surround":"#45281d","shade":"#2a1811","glow":"#c8764a","haze":"#5a3a4a","type":"#f6dcc0","text":"#f8ebdc","binding":"#8a4a2e","foil":"#f2cfa6"},"spineHeight":0.958,"thickness":79,"face":["Mars Rover","Segmentation"],"numeral":"II","spine":"Mars Rover Segmentation","material":"worn-cloth-tan","jacket":"art/mars-terrain/cover.svg","emblem":"art/mars-terrain/emblem.svg","moved":{"data/sampling":"data","failures/slope":"failures"}},{"id":"household-memory","title":"A Memory System for a House, Not a User","palette":{"sky":"#102a2b","surround":"#163437","shade":"#0c2024","glow":"#408f87","haze":"#34576a","type":"#d6eee5","text":"#e4f3e8","binding":"#285e5b","foil":"#d2edcb"},"spineHeight":0.966,"thickness":67,"face":["A Memory System","for a House"],"numeral":"III","spine":"A Memory System for a House","material":"linen-green","jacket":"art/household-memory/cover.svg","emblem":"art/household-memory/emblem.svg","was":["home-memory"],"moved":{"decision":"identity","problem":"conflict","records":"actions","conflicts":"architecture","speed":"architecture","testing":"evaluation"}},{"id":"comap-radio-reproducibility","title":"COMAP Radio Reproducibility","palette":{"sky":"#172b30","surround":"#20373a","shade":"#122326","glow":"#569e96","haze":"#355b5e","type":"#d4e4dc","text":"#edf3e9","binding":"#1b353b","foil":"#c9ddb0"},"spineHeight":0.97,"thickness":85,"face":["COMAP Radio","Reproducibility"],"numeral":"IV","spine":"COMAP Radio Reproducibility","material":"buckram-slate","jacket":"art/comap-radio-reproducibility/cover.svg","emblem":"art/comap-radio-reproducibility/emblem.svg","moved":{"directions":"status","baseline/audit":"baseline","synthetic/outcomes":"synthetic"}},{"id":"quiet-counts","title":"Quiet Counts","palette":{"sky":"#302b49","surround":"#39324f","shade":"#1f1d33","glow":"#95666f","haze":"#53558c","type":"#ffdfab","text":"#f3e9ed","binding":"#302b56","foil":"#ffdfab"},"spineHeight":0.985,"thickness":75,"face":["Quiet","Counts"],"numeral":"V","spine":"Quiet Counts","material":"linen-green","jacket":"art/quiet-counts/cover.svg","emblem":"art/quiet-counts/emblem.svg","moved":{"photons/notes":"photons"}},{"id":"soft-finger","title":"Soft Finger Motion Capture","palette":{"sky":"#f9deca","surround":"#f3cdb8","shade":"#e5af9a","glow":"#fff1bd","haze":"#d9979f","type":"#652b25","text":"#48251e","binding":"#942f21","foil":"#f8dbbc"},"spineHeight":0.95,"thickness":63,"face":["Soft Finger","Motion Capture"],"numeral":"VI","spine":"Soft Finger Motion Capture","material":"leather-oxblood","jacket":"art/soft-finger/cover.svg","emblem":"art/soft-finger/emblem.svg"},{"id":"numerical-methods","title":"Numerical Methods","palette":{"sky":"#293952","surround":"#303f5c","shade":"#1e2b42","glow":"#647898","haze":"#664765","type":"#f6e4bd","text":"#faf2e3","binding":"#37455d","foil":"#f2e3bd"},"spineHeight":0.982,"thickness":90,"face":["Numerical","Methods"],"numeral":"VII","spine":"Numerical Methods","material":"buckram-slate","jacket":"art/numerical-methods/cover.svg","emblem":"art/numerical-methods/emblem.svg"},{"id":"market-replay","title":"Prediction Market Replay","palette":{"sky":"#2a2622","surround":"#312c27","shade":"#1d1a17","glow":"#a07a4a","haze":"#4a3a52","type":"#f3dfb8","text":"#f4ece0","binding":"#202123","foil":"#e8c98a"},"spineHeight":0.975,"thickness":69,"face":["Prediction","Market Replay"],"numeral":"VIII","spine":"Prediction Market Replay","material":"matte-black","jacket":"art/market-replay/cover.svg","emblem":"art/market-replay/emblem.svg"},{"id":"radio-astronomy","title":"Radio Astronomy","palette":{"sky":"#ebd2a4","surround":"#e6bf89","shade":"#cca16c","glow":"#fff0ba","haze":"#c68261","type":"#43271e","text":"#412c24","binding":"#b4824e","foil":"#241e18"},"spineHeight":0.924,"thickness":59,"face":["Radio","Astronomy"],"numeral":"IX","spine":"Radio Astronomy","material":"worn-cloth-tan","jacket":"art/radio-astronomy/cover.svg","emblem":"art/radio-astronomy/emblem.svg","moved":{"validation":"measurement"}},{"id":"radphot","title":"Radphot","palette":{"sky":"#153f42","surround":"#19464b","shade":"#0c2b31","glow":"#549891","haze":"#363756","type":"#f9e6b9","text":"#fcf3df","binding":"#104048","foil":"#ffe0af"},"spineHeight":0.997,"thickness":59,"face":["Radphot",""],"numeral":"X","spine":"Radphot","material":"linen-green","jacket":"art/radphot/cover.svg","emblem":"art/radphot/emblem.svg"}]}</script>
+<script type="module">
+const photos=()=>import('./photos-3Y3NKN3M.js');
+window.still?photos():import('./room-CRTFRRTI.js').catch(e=>{console.error(e);return photos();});
+</script>
+</head>
+<body>
+<canvas id="room" aria-hidden="true"></canvas>
+<p class="sr" id="wait" role="status">Loading</p>
+<section id="introduction" aria-labelledby="about-name">
+  <div class="about-copy">
+    <h1 id="about-name" tabindex="-1">Vasu Khan</h1>
+    <p>I’m a physics honors student and
+scholarship winner at the University of Miami.
+My minors are computer science,
+computational astrophysics and mathematics.</p>
+<p>I’ve spent my research time in astrophysics,
+from designing a telescope cryostat to measuring
+radio sources in sky maps. Next, I want to focus
+on a career that sits at the intersection of
+physics and tech.</p>
+    <em>Pure Physics, AI &amp; soft robotics</em><span>Miami, FL</span>
+  </div>
+  <button id="skip-intro" type="button">Skip intro</button>
+  <button class="cue" type="button">Projects<i aria-hidden="true"></i></button>
+  <button id="replay" type="button">Replay intro</button>
+  <p class="hint">Click anywhere for sound</p>
+</section>
+<header class="mast">
+  <div class="identity"><a href="#shelf" id="home">Vasu Khan</a><span>Physics &amp; computation</span></div>
+  <nav aria-label="Portfolio">
+    <button class="shelf-ui" data-panel="index">Index</button>
+    <button class="shelf-ui" id="show-about">About</button>
+    <button class="shelf-ui" data-panel="contact">Contact</button>
+    <button class="shelf-ui" data-panel="credits">Credits</button>
+    <button class="back reader-ui">Back to shelf</button>
+    <button type="button" class="icon music" aria-label="Music" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
+    <button type="button" class="icon sound" aria-label="Sound" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="quiet" d="m16 10 5 5m0-5-5 5"/></svg></button>
+  </nav>
+</header>
+<main>
+  <div class="titles shelf-ui"><button data-index="0" tabindex="-1"><i>Exoplanet</i> Finder</button><button data-index="1" tabindex="-1"><i>Mars</i> Rover <i>Segmentation</i></button><button data-index="2" tabindex="-1">A Memory System for a <i>House</i></button><button data-index="3" tabindex="-1"><i>COMAP</i> Radio <i>Reproducibility</i></button><button data-index="4" tabindex="-1"><i>Quiet</i> Counts</button><button data-index="5" tabindex="-1"><i>Soft</i> Finger <i>Motion</i> Capture</button><button data-index="6" tabindex="-1"><i>Numerical</i> Methods</button><button data-index="7" tabindex="-1"><i>Prediction</i> Market <i>Replay</i></button><button data-index="8" tabindex="-1"><i>Radio</i> Astronomy</button><button data-index="9" tabindex="-1"><i>Radphot</i></button></div>
+  <div class="shelf-controls shelf-ui"><button data-dir="-1" aria-label="Previous book">Previous</button><button class="open">Open book</button><button data-dir="1" aria-label="Next book">Next</button></div>
+  <p id="selection" class="sr" aria-live="polite"></p>
+  <div class="turn-nav reader-ui"><button data-dir="-1">Previous</button><span class="mid"><button data-action="toc">Contents</button><span id="folio"></span><button data-action="mode">Read as text</button></span><button data-dir="1">Next</button></div>
+  <section class="scroll" tabindex="0" aria-label="Text version">
+<article data-id="exoplanet-finder" data-index="0" id="books/exoplanet-finder" data-print="art/exoplanet-finder/frontispiece.webp" data-alt="A small dark planet transits a striped star along a pencil-thin orbit.">
+    <header class="article-head">
+      <div class="subject">Kepler · archive analysis</div>
+      <h1 tabindex="-1"><i>Exoplanet</i> Finder</h1>
+      <div class="project-links"><a href="https://vasukhan.github.io/exoplanet-finder/" target="_blank" rel="noopener noreferrer">Project site ↗</a><a href="https://github.com/vasukhan/exoplanet-finder" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a></div>
+    </header>
+    <section class="chapter" id="books/exoplanet-finder/question" data-label="Overview">
+      <h2>01  Overview</h2><div class="passage" data-key="question"><div class="leaf-copy"><h3>More time on the same stars</h3>
+<p>I built a search for repeating dips in Kepler starlight. On the same 96 test stars, my original one-quarter search recovered 19 of 54 known planet schedules. Combining two searches across two or three quarters recovered 35, keeping all 19 original matches.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/exoplanet-finder/figures/recover.svg" width="480" height="310" alt="The five searches recovered 19, 20, 34, 25 and 35 schedules on the same test stars."></span></button></figure>
+<p>Recovery rose from 35.2% to 64.8%. Each known schedule counts once, even if both algorithms found it.</p></div></div>
+<div class="passage" data-key="question/curves"><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/exoplanet-finder/figures/planet.svg" width="440" height="341" alt="Kepler-1 b, a confirmed planet."></span></button></figure>
+<p>Kepler-1 b. A confirmed transit.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/exoplanet-finder/figures/impostor.svg" width="440" height="341" alt="KOI-23.01, a catalog false positive."></span></button></figure>
+<p>KOI-23.01. Similar depth, different verdict. Both curves show 15-minute medians at the same scale.</p></div></div>
+    </section>
+<section class="chapter" id="books/exoplanet-finder/kepler-data" data-label="Finding a period">
+      <h2>02  Finding a period</h2><div class="passage" data-key="kepler-data"><div class="leaf-copy"><h3>A dip is a clue</h3>
+<p>A transit briefly dims a star. A stellar eclipse can do the same. I started with catalog-selected stars but withheld the transit times from the period search. I tried box-shaped dips, removed a strong signal and searched again, for up to four passes.</p></div><div class="leaf-copy"><h3>What counted as a match</h3>
+<p>I checked the host star, period and predicted transit times together. A period off by a factor of two failed. On the original 4,661-star sample I recovered 828 of 2,009 eligible schedules. Of those recoveries, 159 came after the first pass.</p></div></div>
+    </section>
+<section class="chapter" id="books/exoplanet-finder/methodology" data-label="Where the gains came from">
+      <h2>03  Where the gains came from</h2><div class="passage" data-key="methodology"><div class="leaf-copy"><h3>One change at a time</h3>
+<p>On the smaller test, adaptive cleaning and a weighted box search raised the tally from 19 to 20 using Quarter 2 alone. Keeping that method and adding quarters raised it to 34. The longer time span gave the largest gain.</p></div><div class="leaf-copy"><h3>The extra schedule</h3>
+<p><a href="https://arxiv.org/abs/1901.02015" target="_blank" rel="noopener noreferrer">Transit Least Squares ↗</a> uses a more realistic dip shape. It recovered 25 schedules on its own, including one the multi-quarter box search missed. Combining the lists brought the total to 35. Simply adding their counts would double-count 24 matches.</p></div></div>
+    </section>
+<section class="chapter" id="books/exoplanet-finder/results" data-label="Classifying a known signal">
+      <h2>04  Classifying a known signal</h2><div class="passage" data-key="results"><div class="leaf-copy"><h3>A different question</h3>
+<p>Given a schedule, can I tell a planet transit from a false positive? I trained a convolutional network on a close view of each dip and a wider view of the orbit. I kept related signals together when splitting the data.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/exoplanet-finder/figures/confusion.svg" width="480" height="310" alt="The classifier flagged 215 planets and 33 false positives. It passed over 53 planets and 397 false positives."></span></button></figure>
+<p>Quarter 2 held out 698 labeled signals. The model flagged 248. Of those, 215 were confirmed planets, for 86.7% precision. It caught 215 of 268 confirmed signals, for 80.2% recall.</p></div></div>
+    </section>
+<section class="chapter" id="books/exoplanet-finder/limitations" data-label="Looking for impostors">
+      <h2>05  Looking for impostors</h2><div class="passage" data-key="limitations"><div class="leaf-copy"><h3>Which star lost light?</h3>
+<p>I compared pixel images inside and outside transits. More quarters located 163 of 422 previously inconclusive validation signals. Of those 163, 145 localized to the target and 18 pointed elsewhere. Locating a dip still leaves its physical cause open.</p></div><div class="leaf-copy"><h3>The cost of a shorter list</h3>
+<p>On the same Quarter 2 classification test, a depth-only rule caught 230 planets and raised 167 false alarms. My network cut false alarms by 134 but missed 15 additional planets. That trade matters if time for follow-up is scarce.</p></div></div>
+    </section>
+<section class="chapter" id="books/exoplanet-finder/sources" data-label="What remains open">
+      <h2>06  What remains open</h2><div class="passage" data-key="sources"><div class="leaf-copy"><h3>From a match to a discovery</h3>
+<p>The original timing search produced 8,788 detections. Of the flagged picks, 626 had no catalog match. These are leads for review. Instrumental artifacts and eclipsing stars can mimic a planet. I claim no new discoveries.</p></div><div class="leaf-copy"><h3>Where the data came from</h3>
+<p>I used Kepler light curves and target pixels from the <a href="https://doi.org/10.17909/T9M880" target="_blank" rel="noopener noreferrer">Mikulski Archive for Space Telescopes ↗</a>, catalog labels from the <a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener noreferrer">NASA Exoplanet Archive ↗</a> and <a href="https://gea.esac.esa.int/archive/documentation/GDR3/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_gaia_source.html" target="_blank" rel="noopener noreferrer">Gaia positions ↗</a> for nearby stars. The recovery rate applies to catalog-selected stars. A survey of unseen targets would need its own evaluation.</p></div></div>
+    </section>
+    <a class="article-return" href="#shelf/exoplanet-finder">← Back to shelf</a>
+  </article>
+<article data-id="mars-terrain" data-index="1" id="books/mars-terrain" data-print="art/mars-terrain/frontispiece.svg" data-alt="An engraved Martian landscape with a rising sun and twin wheel tracks.">
+    <header class="article-head">
+      <div class="subject">Computer vision · expert test</div>
+      <h1 tabindex="-1"><i>Mars</i> Rover <i>Segmentation</i></h1>
+      <div class="project-links"><a href="https://vasukhan.github.io/mars-rover-segmentation/" target="_blank" rel="noopener noreferrer">Project site ↗</a><a href="https://github.com/vasukhan/mars-rover-segmentation" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a></div>
+    </header>
+    <section class="chapter" id="books/mars-terrain/question" data-label="Overview">
+      <h2>01  Overview</h2><div class="passage" data-key="question"><div class="leaf-copy"><h3>What is under the wheels?</h3>
+<p>I trained a model to map soil, bedrock, sand and large rocks in Curiosity navigation images. On the same 287 expert-labeled AI4Mars test images, mean intersection over union rose from 67.10% with my earlier model to 88.72% with the new one.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/mars-terrain/figures/scores.svg" width="480" height="310" alt="Accuracy rose from 88.95 to 97.98 percent. Mean IoU rose from 67.10 to 88.72 percent."></span></button></figure>
+<p>Each class gets equal weight in mean IoU. Pixel accuracy gives the most common surfaces more influence.</p></div></div>
+<div class="passage" data-key="question/examples"><div class="leaf-copy"><figure class="scene"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Compare layers. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/mars-terrain/figures/boulder.jpg" alt="Curiosity view of a boulder in sand."><img loading="lazy" decoding="async" src="art/mars-terrain/figures/boulder-512-labels.png" class="mask" fetchpriority="low" hidden alt=""><img loading="lazy" decoding="async" src="art/mars-terrain/figures/boulder-512-scored.png" class="mask" fetchpriority="low" alt=""></span></button></figure>
+<p>A large rock against sand. Compare the reference labels with the model.</p></div><div class="leaf-copy"><figure class="scene"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Compare layers. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/mars-terrain/figures/slabs.jpg" alt="Curiosity image with a sand and bedrock boundary."><img loading="lazy" decoding="async" src="art/mars-terrain/figures/slabs-labels.png" class="mask" fetchpriority="low" hidden alt=""><img loading="lazy" decoding="async" src="art/mars-terrain/figures/slabs-scored.png" class="mask" fetchpriority="low" alt=""></span></button></figure>
+<p>Here the model extends bedrock into sand. Photos by NASA/JPL-Caltech. Expert labels from AI4Mars.</p></div></div>
+    </section>
+<section class="chapter" id="books/mars-terrain/data" data-label="Who drew the boundaries?">
+      <h2>02  Who drew the boundaries?</h2><div class="passage" data-key="data"><div class="leaf-copy"><h3>Learning from volunteers</h3>
+<p>I used 9,343 training images and selected the model using 394 validation images. The <a href="https://data.nasa.gov/dataset/ai4mars-a-dataset-for-terrain-aware-autonomous-driving-on-mars" target="_blank" rel="noopener noreferrer">AI4Mars ↗</a> project paired Curiosity photographs with volunteer terrain labels for training and expert annotations for the test.</p></div><div class="leaf-copy"><h3>A common grid</h3>
+<p>The earlier model took 256 × 256 inputs and the newer one took 512. I compared both on a 256 × 256 grid, excluding unlabeled areas. That left 7,310,367 scored pixels. Pixels within a photo share terrain and lighting, so they are correlated.</p></div></div>
+    </section>
+<section class="chapter" id="books/mars-terrain/model" data-label="Building a terrain map">
+      <h2>03  Building a terrain map</h2><div class="passage" data-key="model"><div class="leaf-copy"><h3>Reusing visual features</h3>
+<p>I froze an ImageNet-pretrained ResNet-18 encoder and trained a U-Net decoder. Skip connections carried fine detail into the layers assembling the map. I reused cached features across epochs and compared two learning rates.</p></div><div class="leaf-copy"><h3>What changed together</h3>
+<p>I combined cross-entropy and soft Dice losses with a penalty for confusing soil and sand. The training set, resolution and model changed together. The comparison measures the whole revision. Isolating one change would require controlled reruns.</p></div></div>
+    </section>
+<section class="chapter" id="books/mars-terrain/results" data-label="Reading the errors">
+      <h2>04  Reading the errors</h2><div class="passage" data-key="results"><div class="leaf-copy"><h3>A boundary worth checking</h3>
+<p>Across the comparison grid, soil–sand mix-ups fell from 432,487 to 28,520 pixels. But in the new model, 49,757 expert-labeled sand pixels still became bedrock. The reverse error affected only 652 pixels. I would inspect that asymmetry before using a map for navigation.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/mars-terrain/figures/classes.svg" width="480" height="310" alt="On the full test, large rocks have the lowest IoU for both models."></span></button></figure>
+<p>For each class, IoU divides the overlapping area by everything either map assigned to that class. This comparison uses the same expert labels for both models.</p></div></div>
+    </section>
+<section class="chapter" id="books/mars-terrain/failures" data-label="When familiar scenery helps">
+      <h2>05  When familiar scenery helps</h2><div class="passage" data-key="failures"><div class="leaf-copy"><h3>Testing by rover sequence</h3>
+<p>I found no exact test-image matches in the input audit. Some frames still shared rover sequence IDs with training or validation. Restricting the test to the 138 frames from unseen sequences gave 98.26% pixel accuracy and 81.40% mean IoU.</p></div><div class="leaf-copy"><h3>A rare class changes the score</h3>
+<p>Only five test photos contain expert labels for large rocks. Large-rock IoU was 68.37% on the full test and 44.67% on the sequence subset. The terrain mix also changed. This subset cannot isolate the effect of seeing a familiar sequence.</p></div></div>
+    </section>
+<section class="chapter" id="books/mars-terrain/next" data-label="What I would test next">
+      <h2>06  What I would test next</h2><div class="passage" data-key="next"><div class="leaf-copy"><h3>New terrain first</h3>
+<p>I would design the split around acquisition sequences before training and seek more rock-bearing scenes. Then I could report how much the class scores vary when entire sequences are held out. That is a stronger test than counting more pixels from the same scene.</p></div><div class="leaf-copy"><h3>Reading the maps</h3>
+<p>The companion explorer lets readers switch between the photograph, expert mask, prediction and errors. Curiosity imagery comes from NASA/JPL-Caltech. <a href="https://www.zooniverse.org/projects/hiro-ono/ai4mars" target="_blank" rel="noopener noreferrer">AI4Mars volunteers ↗</a> and mission experts supplied <a href="https://openaccess.thecvf.com/content/CVPR2021W/AI4Space/papers/Swan_AI4MARS_A_Dataset_for_Terrain-Aware_Autonomous_Driving_on_Mars_CVPRW_2021_paper.pdf" target="_blank" rel="noopener noreferrer">terrain annotations ↗</a>. This project evaluates image segmentation only.</p></div></div>
+    </section>
+    <a class="article-return" href="#shelf/mars-terrain">← Back to shelf</a>
+  </article>
+<article data-id="household-memory" data-index="2" id="books/household-memory" data-print="art/household-memory/frontispiece.svg" data-alt="A drawing of a shared house.">
+    <header class="article-head">
+      <div class="subject">AI systems · proposed architecture</div>
+      <h1 tabindex="-1">A Memory System for a <i>House</i>, Not a User</h1>
+      <div class="project-links"><a href="https://vasukhan.github.io/household-memory-system/website/" target="_blank" rel="noopener noreferrer">Interactive site ↗</a><a href="https://github.com/vasukhan/household-memory-system" target="_blank" rel="noopener noreferrer">GitHub repo ↗</a><a href="https://vasukhan.github.io/household-memory-system/docs/Household_Memory_System_Technical_Paper.pdf" target="_blank" rel="noopener noreferrer">Technical paper ↗</a><a href="https://vasukhan.github.io/household-memory-system/docs/Household_Memory_System_Summary.pdf" target="_blank" rel="noopener noreferrer">Summary ↗</a></div>
+    </header>
+    <section class="chapter" id="books/household-memory/conflict" data-label="Overview">
+      <h2>01  Overview</h2><div class="passage" data-key="conflict"><div class="leaf-copy"><h3>One thermostat, two people</h3>
+<p>Imagine Maya wants 68°F and Alex wants 73°F. Saving only the latest preference erases one resident. Storing the average, 70.5°F, gives neither person what they asked for. I proposed a memory architecture that can keep both statements true and decide what to do later.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/household-memory/figures/holders.svg" width="480" height="310" alt="The proposed records retain 68 and 73 degrees Fahrenheit separately. A policy resolves the conflict later."></span></button></figure>
+<p>Illustrative household. The person is part of the record key. Sharing a device does not make the preference a household fact.</p></div></div>
+    </section>
+<section class="chapter" id="books/household-memory/actions" data-label="A memory with a history">
+      <h2>02  A memory with a history</h2><div class="passage" data-key="actions"><div class="leaf-copy"><h3>When did that become true?</h3>
+<p>A resident might say in July that their schedule changed in June. I would store when the change took effect and when the assistant learned it. That distinction lets the system explain a past action using the information available at the time.</p></div><div class="leaf-copy"><h3>Words and behavior</h3>
+<p>A spoken instruction and a repeated thermostat adjustment carry different evidence. I would preserve the supporting events, room, occupancy and time. A single correction might reflect an unusual evening. It should be easy to undo a mistaken inference.</p></div></div>
+    </section>
+<section class="chapter" id="books/household-memory/identity" data-label="Who is speaking?">
+      <h2>03  Who is speaking?</h2><div class="passage" data-key="identity"><div class="leaf-copy"><h3>A higher bar for action</h3>
+<p>The proposal allows an unknown speaker. For an identified resident, it proposes a 0.90 posterior threshold for attributed recall. When preferences diverge, a personalized action has a stricter identity gate of 0.995. Both are proposed thresholds.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/household-memory/figures/gates.svg" width="480" height="310" alt="An example posterior of 0.96 exceeds 0.90 for recall but falls short of 0.995 for action."></span></button></figure>
+<p>At 0.96 the example clears the recall threshold but falls short of the action gate. Authorization and safety rules still apply.</p></div></div>
+    </section>
+<section class="chapter" id="books/household-memory/architecture" data-label="What leaves the home?">
+      <h2>04  What leaves the home?</h2><div class="passage" data-key="architecture"><div class="leaf-copy"><h3>Local retrieval</h3>
+<p>I designed the home hub to retrieve, rank and assemble records under access controls. Records for different people stay separate even when their text is similar. I would test a lexical search alongside a vector search to catch exact device names and paraphrases.</p></div><div class="leaf-copy"><h3>A bounded handoff</h3>
+<p>For eligible requests the proposed design sends one assembled context block of at most 900 tokens. Sensitive turns would stay local. A smaller context might omit a conflict. I would measure that failure alongside retrieval time and cost.</p></div></div>
+    </section>
+<section class="chapter" id="books/household-memory/evaluation" data-label="Testing the policy">
+      <h2>05  Testing the policy</h2><div class="passage" data-key="evaluation"><div class="leaf-copy"><h3>What if it always says no?</h3>
+<p>I would compare a general memory baseline, a simpler resident-scoped version and the full design. Giving the system perfect identity in one condition would help distinguish speaker errors from policy errors. Households used for evaluation would stay out of tuning.</p></div><div class="leaf-copy"><h3>Two numbers to report together</h3>
+<p>In situations with conflicting preferences, I would count wrong-person actions among committed personal actions and report how often the assistant acted at all. An assistant that always abstains has no measurable error rate on committed actions. The design still needs an implementation and household evaluation.</p></div></div>
+    </section>
+    <a class="article-return" href="#shelf/household-memory">← Back to shelf</a>
+  </article>
+<article data-id="comap-radio-reproducibility" data-index="3" id="books/comap-radio-reproducibility" data-print="art/comap-radio-reproducibility/frontispiece.svg" data-alt="A line illustration of a radio field.">
+    <header class="article-head">
+      <div class="subject">Research software · work in progress</div>
+      <h1 tabindex="-1"><i>COMAP</i> Radio <i>Reproducibility</i></h1>
+      
+    </header>
+    <section class="chapter" id="books/comap-radio-reproducibility/question" data-label="Overview">
+      <h2>01  Overview</h2><div class="passage" data-key="question"><div class="leaf-copy"><h3>A number someone can retrace</h3>
+<p>I organized a reproducibility plan around one radio source, from a map cutout to a fitted flux and a prediction at another frequency. I also completed a lookup against public catalogs. Reproducing the original map measurement remains open.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/comap-radio-reproducibility/figures/paths.svg" width="480" height="310" alt="Completed catalog lookup, pending reference rerun and planned synthetic validation."></span></button></figure>
+<p>A catalog lookup, a repeat of the original analysis and an independent synthetic check answer three different questions.</p></div></div>
+    </section>
+<section class="chapter" id="books/comap-radio-reproducibility/catalogues" data-label="Catalog context">
+      <h2>02  Catalog context</h2><div class="passage" data-key="catalogues"><div class="leaf-copy"><h3>What did the survey report?</h3>
+<p>I assembled catalog queries and normalized the returned entries while preserving survey names and flux units. A row can contain multiple measurements of one object. Different surveys can also report the same object. Counting the rows as distinct sources would inflate the sample.</p></div><div class="leaf-copy"><h3>A frequency needs a definition</h3>
+<p>I keep a frequency tied to the field that was actually measured. If a label gives only a wavelength or the relevant metadata are ambiguous, I preserve the original description for review. The lookup cannot stand in for a measurement from a COMAP map.</p></div></div>
+    </section>
+<section class="chapter" id="books/comap-radio-reproducibility/baseline" data-label="Freezing one run">
+      <h2>03  Freezing one run</h2><div class="passage" data-key="baseline"><div class="leaf-copy"><h3>A minimal record</h3>
+<p>The first reproducible run needs an approved map, the matching source scripts and an original reference output. I would preserve the commands, environment, input identifiers, beam convention and units before changing code. That reference run has yet to be recovered.</p></div><div class="leaf-copy"><h3>Follow the units</h3>
+<p>A table column can retain the same name while its meaning changes. I would trace the fitted quantity into the 30 GHz extrapolation, checking that a peak brightness per beam is converted consistently to the flux density expected by the next step.</p></div></div>
+    </section>
+<section class="chapter" id="books/comap-radio-reproducibility/synthetic" data-label="A sky with a known answer">
+      <h2>04  A sky with a known answer</h2><div class="passage" data-key="synthetic"><div class="leaf-copy"><h3>An independent control</h3>
+<p>I would inject one source of known flux into a synthetic map, apply a specified beam and repeat across noise realizations. For each fit I would record the recovered flux, estimated uncertainty, convergence flag and any parameter that reached a bound.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/comap-radio-reproducibility/figures/pull.svg" width="480" height="310" alt="The difference of 104 and 100 divided by two equals a pull of two."></span></button></figure>
+<p>Worked example only. A fitted value of 104 with truth 100 and quoted uncertainty 2 gives a pull of +2. These arbitrary numbers illustrate the calculation.</p></div></div>
+    </section>
+<section class="chapter" id="books/comap-radio-reproducibility/status" data-label="What would count as success?">
+      <h2>05  What would count as success?</h2><div class="passage" data-key="status"><div class="leaf-copy"><h3>Two tests, two conclusions</h3>
+<p>Agreement with the original output would establish repeatability under the same assumptions. Recovering known fluxes across controlled cases would test whether those assumptions introduce bias. A perfectly repeated analysis can still be biased.</p></div><div class="leaf-copy"><h3>Failures belong in the table</h3>
+<p>I would report the fraction of attempted fits that converge, then bias and pull width for the valid subset. A narrow success criterion can hide difficult cases. The original rerun and the synthetic test are both pending.</p></div></div>
+    </section>
+    <a class="article-return" href="#shelf/comap-radio-reproducibility">← Back to shelf</a>
+  </article>
+<article data-id="quiet-counts" data-index="4" id="books/quiet-counts" data-print="art/quiet-counts/frontispiece.svg" data-alt="An engraved phase dial crossed by a fading wave. Fourteen strokes below it follow the measured coherence times.">
+    <header class="article-head">
+      <div class="subject">Quantum devices · archival reanalysis</div>
+      <h1 tabindex="-1"><i>Quiet</i> Counts</h1>
+      
+    </header>
+    <section class="chapter" id="books/quiet-counts/coherence" data-label="Overview">
+      <h2>01  Overview</h2><div class="passage" data-key="coherence"><div class="leaf-copy"><h3>Two clocks in a qubit</h3>
+<p>I reanalyzed <a href="https://doi.org/10.5281/zenodo.8004359" target="_blank" rel="noopener noreferrer">archived measurements ↗</a> of three superconducting devices. On device C, the median Ramsey decay time fell at all 13 steps across 14 flux settings. Energy relaxation fluctuated across the same sweep. Phase coherence and stored energy were telling different stories.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/quiet-counts/figures/flux.svg" width="480" height="310" alt="Median decay time fell from 18.77 to 2.20 microseconds across all fourteen settings. Points use actual flux spacings."></span></button></figure>
+<p>Accepted repeat fits, exponential envelope. The horizontal axis is applied flux in units of a flux quantum. The experiment was performed by <a href="https://www.nature.com/articles/s41467-023-39656-2" target="_blank" rel="noopener noreferrer">Hassani and colleagues ↗</a>.</p></div></div>
+    </section>
+<section class="chapter" id="books/quiet-counts/timing" data-label="The first point matters">
+      <h2>02  The first point matters</h2><div class="passage" data-key="timing"><div class="leaf-copy"><h3>Cleaning the archive</h3>
+<p>I removed 16 repeated traces, leaving 356 relaxation and 325 Ramsey sweeps. The first reading in 320 relaxation sweeps sat unusually close to the late baseline. Only one second reading did. That made the first sample worth testing separately.</p></div><div class="leaf-copy"><h3>What a fit depends on</h3>
+<p>For device C, pooling 158 relaxation repeats gave 21.20 µs. Omitting the first sample from the fit gave 15.89 µs. Omitting it from the voltage scaling as well gave 17.20 µs. The authors used a different subset, so a close number alone cannot validate my procedure.</p></div></div>
+    </section>
+<section class="chapter" id="books/quiet-counts/ramsey" data-label="Changing the decay model">
+      <h2>03  Changing the decay model</h2><div class="passage" data-key="ramsey"><div class="leaf-copy"><h3>Following a fading beat</h3>
+<p>Two pulses separated by a variable delay reveal oscillations. I fitted their fading amplitude to estimate T₂*. A Gaussian envelope gave different endpoints, 23.59 and 2.97 µs. The downward trend survived every step, even though the lifetime estimates changed.</p></div><div class="leaf-copy"><h3>What the trend establishes</h3>
+<p>The result describes this device and this sweep. It cannot separate flux sensitivity from drift during acquisition. I would randomize the order of the settings and preserve independent timing records before interpreting the shape as a noise mechanism.</p></div></div>
+    </section>
+<section class="chapter" id="books/quiet-counts/model" data-label="A simpler predictor wins">
+      <h2>04  A simpler predictor wins</h2><div class="passage" data-key="model"><div class="leaf-copy"><h3>Hiding one setting</h3>
+<p>I solved a circuit model for the devices and used the frequency sensitivity to predict the Ramsey decay rate. I held out each of the 12 interior settings in turn so that a simpler alternative could also make a prediction.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/quiet-counts/figures/predict.svg" width="480" height="310" alt="Across 12 interior settings, interpolation achieved 0.00903 versus 0.01460 for sensitivity."></span></button></figure>
+<p>Interpolating between the rates on either side gave the smallest mean absolute error. Endpoints are excluded because they lack two neighbors.</p></div></div>
+    </section>
+<section class="chapter" id="books/quiet-counts/readout" data-label="Reading a prepared state">
+      <h2>05  Reading a prepared state</h2><div class="passage" data-key="readout"><div class="leaf-copy"><h3>A second benchmark</h3>
+<p>The readout archive contains 1.6 million shots at 20 settings. I used validation data to choose a setting, then compared classifiers on 24,000 held-out shots there. A Gaussian mixture scored 92.93%. Nearest centroid scored 93.01%. The paired interval for the difference included zero.</p></div><div class="leaf-copy"><h3>Calibration travels poorly</h3>
+<p>At the lowest setting, reusing the chosen mixture gave 42.38% accuracy. Training at that setting gave 80.05%. That stress test makes a practical case for checking calibration again when the operating point changes.</p></div></div>
+    </section>
+<section class="chapter" id="books/quiet-counts/photons" data-label="A detector or the light?">
+      <h2>06  A detector or the light?</h2><div class="passage" data-key="photons"><div class="leaf-copy"><h3>A separate photon study</h3>
+<p>On 20 intact fluorescence streams from <a href="https://doi.org/10.6084/m9.figshare.5400793.v2" target="_blank" rel="noopener noreferrer">Lerner and colleagues ↗</a>, a two-rate model scored better than a single rate on the excess waiting time beyond 18 µs. Each stream used its first half for fitting and second half for scoring.</p></div><div class="leaf-copy"><h3>A competing explanation</h3>
+<p>Simulating an ideal detector under bursty light reproduced the advantage. The source itself could explain the pattern. I would monitor illumination and interleave dark intervals. The original teams collected the measurements. I used AI assistance in code, analysis, testing and writing.</p></div></div>
+    </section>
+    <a class="article-return" href="#shelf/quiet-counts">← Back to shelf</a>
+  </article>
+<article data-id="soft-finger" data-index="5" id="books/soft-finger" data-print="art/soft-finger/frontispiece.svg" data-alt="Three circular markers follow the arc of a bending finger.">
+    <header class="article-head">
+      <div class="subject">Soft robotics · synthetic pilot</div>
+      <h1 tabindex="-1"><i>Soft</i> Finger <i>Motion</i> Capture</h1>
+      
+    </header>
+    <section class="chapter" id="books/soft-finger/goal" data-label="Overview">
+      <h2>01  Overview</h2><div class="passage" data-key="goal"><div class="leaf-copy"><h3>Measuring a bend without a hinge</h3>
+<p>I built a three-marker tracker for a finger that curves along its length. On synthetic images with one pixel of position jitter, doubling the projected length from 60 to 120 pixels cut mean absolute angle error from 7.96° to 3.95°.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/soft-finger/figures/benderror.svg" width="480" height="310" alt="With a one-pixel jitter standard deviation, mean absolute error fell from 7.96 to 3.95 degrees."></span></button></figure>
+<p>Each group contains 168 synthetic frames. The tracker, bend angles and noise scale stayed the same. The result guides camera placement.</p></div></div>
+<div class="passage" data-key="goal/frames"><div class="leaf-copy"><figure class="raster"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/soft-finger/figures/frame60.png" alt="Synthetic three-marker arc spanning 60 pixels of length."></span></button></figure>
+<p>60 pixels of length. The reference bend is 60°.</p></div><div class="leaf-copy"><figure class="raster"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/soft-finger/figures/frame120.png" alt="Same synthetic reference at 120 pixels of length."></span></button></figure>
+<p>120 pixels of length. The dots are farther apart at the same image scale.</p></div></div>
+    </section>
+<section class="chapter" id="books/soft-finger/geometry" data-label="Three dots, two chords">
+      <h2>02  Three dots, two chords</h2><div class="passage" data-key="geometry"><div class="leaf-copy"><h3>Recovering a turn</h3>
+<p>I estimate the center of each colored dot by averaging its pixel coordinates. Two line segments join the three centers. For equally spaced markers on a circular arc viewed straight on, the turn between those segments is half the bend angle.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/soft-finger/figures/chords.svg" width="480" height="310" alt="Two equally long chords form a 30 degree turn on a 60 degree circular arc."></span></button></figure>
+<p>Here the chords differ in direction by 30°, so the estimated bend is 60°. A twist out of the image plane would break the assumption.</p></div></div>
+    </section>
+<section class="chapter" id="books/soft-finger/pilot" data-label="Building a controlled test">
+      <h2>03  Building a controlled test</h2><div class="passage" data-key="pilot"><div class="leaf-copy"><h3>Known answers for every image</h3>
+<p>I rendered seven bends, from 0° to 90° in steps of 15°. I varied position and rotation across 24 repeats. Each pose appeared at two image lengths, with and without added jitter. That made 672 frames. The saved rerun reproduced all four summary rows.</p></div><div class="leaf-copy"><h3>Where the noise enters</h3>
+<p>In the noisy conditions I perturbed marker positions with a standard deviation of one pixel per coordinate. Moving the middle marker changes both segments. The same shift rotates a shorter segment farther, so framing matters even with an unchanged tracker.</p></div></div>
+    </section>
+<section class="chapter" id="books/soft-finger/error" data-label="Looking beyond the mean">
+      <h2>04  Looking beyond the mean</h2><div class="passage" data-key="error"><div class="leaf-copy"><h3>Large misses</h3>
+<p>With one-pixel jitter the 95th percentile of absolute error dropped from 20.74° at 60 pixels to 10.23° at 120 pixels. I would use both the typical error and the upper tail to judge a tracking setup.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/soft-finger/figures/bendtail.svg" width="480" height="310" alt="With one-pixel jitter, the 95th percentile fell from 20.74 to 10.23 degrees."></span></button></figure>
+<p>Even without added jitter, the mean absolute errors were 0.65° and 0.32°. Drawing markers on a pixel grid already limits the precision of their centroids.</p></div></div>
+    </section>
+<section class="chapter" id="books/soft-finger/next" data-label="From rendering to the bench">
+      <h2>05  From rendering to the bench</h2><div class="passage" data-key="next"><div class="leaf-copy"><h3>A camera test comes first</h3>
+<p>My next check would photograph printed arcs at known bends of 0°, 30° and 60°. I would repeat the two scales under changing illumination and keep failed detections in the count. That isolates camera and color errors before adding an actuator.</p></div><div class="leaf-copy"><h3>The mechanical question</h3>
+<p>A real soft finger may bend unevenly. I would compare the three-dot estimate with an independent trace of its shape before measuring how closely it follows a gesture. The current results address the synthetic vision pipeline only.</p></div></div>
+    </section>
+    <a class="article-return" href="#shelf/soft-finger">← Back to shelf</a>
+  </article>
+<article data-id="numerical-methods" data-index="6" id="books/numerical-methods" data-print="art/numerical-methods/frontispiece.svg" data-alt="A woven surface of crossing curves represents a propagating beam.">
+    <header class="article-head">
+      <div class="subject">Scientific computing · worked example</div>
+      <h1 tabindex="-1"><i>Numerical</i> Methods</h1>
+      
+    </header>
+    <section class="chapter" id="books/numerical-methods/problem" data-label="Overview">
+      <h2>01  Overview</h2><div class="passage" data-key="problem"><div class="leaf-copy"><h3>A test with a blind spot</h3>
+<p>I implemented Euler, fourth-order Runge–Kutta, an adaptive RK45 pair and an Adams–Bashforth–Moulton solver. My first check exposed a weakness in the test itself. For y′ = 2x, both midpoint slopes in RK4 agree, even if I accidentally reuse one.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/numerical-methods/figures/midpoint.svg" width="480" height="310" alt="The slopes at x = 0.5 differ because the second midpoint uses an updated state."></span></button></figure>
+<p>With y′ = 2x + y, y(0) = 0 and step size 1, the two midpoint slopes are 1 and 1.5. Reusing the first one would now change the answer.</p></div></div>
+    </section>
+<section class="chapter" id="books/numerical-methods/solvers" data-label="What each step costs">
+      <h2>02  What each step costs</h2><div class="passage" data-key="solvers"><div class="leaf-copy"><h3>Choosing the next slope</h3>
+<p>Euler follows one slope for an entire step. RK4 samples four and combines them. Halving the step doubles the number of steps over a fixed interval. An error comparison should therefore record the work each solver does as well as its accuracy.</p></div><div class="leaf-copy"><h3>Adapting or reusing work</h3>
+<p>RK45 compares estimates of different orders to decide whether to retry with a shorter step. A predictor–corrector instead reuses previous slopes. It needs a reliable starting history. I would test startup errors separately from the behavior after many steps.</p></div></div>
+    </section>
+<section class="chapter" id="books/numerical-methods/checks" data-label="A reproducible calculation">
+      <h2>03  A reproducible calculation</h2><div class="passage" data-key="checks"><div class="leaf-copy"><h3>An exact endpoint</h3>
+<p>For y′ = 2x + y and y(0) = 0, the exact solution is 2eˣ − 2x − 2. I can compare approximations at x = 1 without choosing another solver as ground truth. This example was regenerated from the standard formulas for the portfolio.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/numerical-methods/figures/convergence.svg" width="480" height="310" alt="Euler error drops by a factor of 1.95. RK4 drops by a factor of 15.6. Calculated example."></span></button></figure>
+<p>Going from 16 to 32 steps reduced absolute endpoint error by 1.95× for Euler and 15.6× for RK4. These are illustrative calculations, independent of the original code.</p></div></div>
+    </section>
+<section class="chapter" id="books/numerical-methods/optics" data-label="From slopes to beams">
+      <h2>04  From slopes to beams</h2><div class="passage" data-key="optics"><div class="leaf-copy"><h3>Two representations</h3>
+<p>I ported Dr. Pawel Jung’s MATLAB optics routines to Python. A split-step method alternates between a spatial grid and its Fourier representation. Diffraction is easier to apply in frequency space. A local nonlinear phase change is easier to apply in position space.</p></div><div class="leaf-copy"><h3>A second check</h3>
+<p>Finite differences approximate field curvature directly from neighboring grid points. Comparing the two methods made me check frequency ordering and normalization. I would vary transverse grid spacing separately from propagation step size to see which approximation limits accuracy.</p></div></div>
+    </section>
+<section class="chapter" id="books/numerical-methods/lessons" data-label="A test for a whole profile">
+      <h2>05  A test for a whole profile</h2><div class="passage" data-key="lessons"><div class="leaf-copy"><h3>Conservation alone is incomplete</h3>
+<p>A beam can preserve integrated intensity while its width drifts. I checked conserved quantities and considered a stronger test, comparing the full field profile against a known stationary shape. That can expose errors that a single scalar misses.</p></div><div class="leaf-copy"><h3>What the example supports</h3>
+<p>The endpoint calculation illustrates convergence for two standard schemes on one smooth equation. It does not benchmark the original optics port. A reproducible comparison of the port would need approved source routines, a common input and errors reported at matched propagation distances.</p></div></div>
+    </section>
+    <a class="article-return" href="#shelf/numerical-methods">← Back to shelf</a>
+  </article>
+<article data-id="market-replay" data-index="7" id="books/market-replay" data-print="art/market-replay/frontispiece.svg" data-alt="Conceptual line study for Prediction Market Replay">
+    <header class="article-head">
+      <div class="subject">Market microstructure · simulation</div>
+      <h1 tabindex="-1"><i>Prediction</i> Market <i>Replay</i></h1>
+      
+    </header>
+    <section class="chapter" id="books/market-replay/overview" data-label="Overview">
+      <h2>01  Overview</h2><div class="passage" data-key="overview"><div class="leaf-copy"><h3>Same orders, different outcomes</h3>
+<p>I built a replay of public prediction-market feeds to study inventory risk. Before comparing trading policies, I tested how my simulator decided that an order had filled. On the same 160 simulated orders, the trade-only rule filled one. A rule allowing a crossing quote filled 23.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/market-replay/figures/fills.svg" width="480" height="310" alt="One fill with trades only, three with the depth cap and 23 each with crossing and HftBacktest."></span></button></figure>
+<p>Ten-minute dual-token pilot. HftBacktest 2.4.4 and the crossing rule agreed on quantity for every order. No order reached an exchange.</p></div></div>
+    </section>
+<section class="chapter" id="books/market-replay/data" data-label="Two ways to see one market">
+      <h2>02  Two ways to see one market</h2><div class="passage" data-key="data"><div class="leaf-copy"><h3>Following both outcomes</h3>
+<p>A binary contract has YES and NO outcomes. A NO buy at 40 cents can be represented as a YES sale at 60 cents. I normalized directions and checked for duplicate reports before comparing trades with changes in displayed liquidity.</p></div><div class="leaf-copy"><h3>What the feed can miss</h3>
+<p>In the short pilot, YES trades matched the exact exchange timestamp of 10 of 15 post-opening YES snapshots. Adding NO trades brought that count to 15. A matching timestamp can cover several executions, so the count alone cannot prove that every trade arrived.</p></div></div>
+    </section>
+<section class="chapter" id="books/market-replay/test" data-label="Holding the order fixed">
+      <h2>03  Holding the order fixed</h2><div class="passage" data-key="test"><div class="leaf-copy"><h3>A controlled comparison</h3>
+<p>I tested one bid and one offer of five contracts across 80 complete 30-second market windows. Trade prints are recorded executions. A book crossing is different evidence. The opposite quote may reach a resting price even when a matching print is absent.</p></div><div class="leaf-copy"><h3>Which assumption mattered?</h3>
+<p>The depth-capped rule and HftBacktest disagreed on 20 orders. In 18 of those cases neither token recorded a trade in the window. Better data coverage matters, but a simulator must still specify how it treats a moving book.</p></div></div>
+    </section>
+<section class="chapter" id="books/market-replay/feed" data-label="Checking a second recording">
+      <h2>04  Checking a second recording</h2><div class="passage" data-key="feed"><div class="leaf-copy"><h3>A separate checkpoint</h3>
+<p>In the first 8.2 hours of a later capture, I counted 2,273 trade messages. Of the 1,056 YES-equivalent sales, 713 came from the NO side. Using both outcomes substantially changed the input to the replay.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/market-replay/figures/feed.svg" width="480" height="310" alt="761 snapshot timestamps matched using YES alone and 1,497 using both outcomes."></span></button></figure>
+<p>Matched snapshot timestamps after excluding two empty resolution books. This is a feed diagnostic on an early window, separate from the 160-order pilot.</p></div></div>
+    </section>
+<section class="chapter" id="books/market-replay/next" data-label="An open inventory question">
+      <h2>05  An open inventory question</h2><div class="passage" data-key="next"><div class="leaf-copy"><h3>A test that can fail</h3>
+<p>I want to compare otherwise identical quoting policies with and without an inventory adjustment. I would pair them on the same usable windows, vary the fill rule and report time-weighted inventory risk alongside adverse moves after each fill.</p></div><div class="leaf-copy"><h3>What I can conclude</h3>
+<p>No market passed the pilot’s fitting requirement. A period with no fills cannot establish spread performance. The pilot shows why execution assumptions deserve their own experiment. It establishes neither profitability nor a winning trading policy.</p></div></div>
+    </section>
+    <a class="article-return" href="#shelf/market-replay">← Back to shelf</a>
+  </article>
+<article data-id="radio-astronomy" data-index="8" id="books/radio-astronomy" data-print="art/radio-astronomy/frontispiece.svg" data-alt="Layered wave profiles rise to a single narrow peak.">
+    <header class="article-head">
+      <div class="subject">Lab experience · contribution summary</div>
+      <h1 tabindex="-1"><i>Radio</i> Astronomy</h1>
+      
+    </header>
+    <section class="chapter" id="books/radio-astronomy/sky" data-label="Overview">
+      <h2>01  Overview</h2><div class="passage" data-key="sky"><div class="leaf-copy"><h3>Building and measuring</h3>
+<p>In Dr. Joshua Gundersen’s lab at the University of Miami, I worked on receiver hardware and the measurement of compact radio sources. I modeled three plates in SolidWorks and later fitted sources in sky maps. Both tasks asked how the instrument affects the signal we can measure.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/radio-astronomy/figures/plates.svg" width="480" height="310" alt="Three conceptual levels show a front mount and the nominal 70 K and 20 K stages."></span></button></figure>
+<p>A functional sketch of the front mount and two cold stages. The labels are nominal design temperatures. This drawing gives no dimensions or measured cooling performance.</p></div></div>
+    </section>
+<section class="chapter" id="books/radio-astronomy/cryostat" data-label="Designing for the cold">
+      <h2>02  Designing for the cold</h2><div class="passage" data-key="cryostat"><div class="leaf-copy"><h3>Heat and alignment</h3>
+<p>A cold plate has to hold parts in position and provide a path for heat to reach the cooler. Materials contract as they cool. A mounting pattern that looks right at room temperature still has to make sense after that contraction.</p></div><div class="leaf-copy"><h3>My part in the assembly</h3>
+<p>I modeled the front mounting plate and the 70 K and 20 K plates. After a design review I revised the 70 K component and helped fabricate the assembly. My contribution was to those components within a larger team effort.</p></div></div>
+    </section>
+<section class="chapter" id="books/radio-astronomy/matching" data-label="When surveys disagree">
+      <h2>03  When surveys disagree</h2><div class="passage" data-key="matching"><div class="leaf-copy"><h3>Which source is it?</h3>
+<p>I compared radio catalogs at different frequencies. A broad telescope beam can blend two emitters that appear separately in a sharper image. Assigning all the blended light to the nearer one can distort the spectrum I infer.</p></div><div class="leaf-copy"><h3>A scale check</h3>
+<p>Suppose two equal sources each contribute one unit at the same frequency. A broad beam records two units in total. Assigning both units to one object doubles its inferred contribution. This deliberately simplified example illustrates why I inspect nearby sources.</p></div></div>
+    </section>
+<section class="chapter" id="books/radio-astronomy/spectrum" data-label="Predicting a flux">
+      <h2>04  Predicting a flux</h2><div class="passage" data-key="spectrum"><div class="leaf-copy"><h3>Extending a spectrum</h3>
+<p>For a power law, flux density follows S ∝ νᵅ. Two measurements can determine a slope, but they cannot test whether the spectrum bends outside the observed band. An extrapolation carries that assumption forward.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/radio-astronomy/figures/spectrum.svg" width="480" height="310" alt="Starting from 100 mJy at 5 GHz the two example laws reach 40.8 or 16.7 mJy at 30 GHz."></span></button></figure>
+<p>Calculated example. Start at 100 mJy at 5 GHz. At 30 GHz, slope −1 predicts 16.7 mJy and slope −0.5 predicts 40.8 mJy. The two curves share the same anchor.</p></div></div>
+    </section>
+<section class="chapter" id="books/radio-astronomy/measurement" data-label="Measuring a peak">
+      <h2>05  Measuring a peak</h2><div class="passage" data-key="measurement"><div class="leaf-copy"><h3>Shape and surroundings</h3>
+<p>I fitted two-dimensional Gaussian profiles. I used stronger sources to estimate a typical width, then held that width fixed when refitting. This reduces the freedom for a weak fit to absorb nearby fluctuations. An extended source may still violate that model.</p></div><div class="leaf-copy"><h3>What remains after subtraction</h3>
+<p>I inspect the difference between the map and the fitted model. A second peak can suggest a neighbor. A broad residual can suggest a width mismatch. These are diagnostic questions. This account describes my role and method without reporting group map results.</p></div></div>
+    </section>
+    <a class="article-return" href="#shelf/radio-astronomy">← Back to shelf</a>
+  </article>
+<article data-id="radphot" data-index="9" id="books/radphot" data-print="art/radphot/frontispiece.svg" data-alt="Contour lines gather around two stars inside a survey grid.">
+    <header class="article-head">
+      <div class="subject">Software design · validation plan</div>
+      <h1 tabindex="-1"><i>Radphot</i></h1>
+      
+    </header>
+    <section class="chapter" id="books/radphot/question" data-label="Overview">
+      <h2>01  Overview</h2><div class="passage" data-key="question"><div class="leaf-copy"><h3>How much should I trust a peak?</h3>
+<p>I designed Radphot around a question a table of fitted fluxes rarely answers on its own. How often does the same fitting procedure produce an apparently bright source where I expect blank sky? My proposed workflow places that check beside each measurement.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/radphot/figures/noise.svg" width="480" height="310" alt="A peak of three nominal errors is 1.5 times the measured scatter if blank fits vary twice as much."></span></button></figure>
+<p>Illustration. If the blank fits scatter twice as much as the quoted error, a peak three quoted errors above zero is only 1.5 empirical scatter units high.</p></div></div>
+    </section>
+<section class="chapter" id="books/radphot/input" data-label="A map is more than pixels">
+      <h2>02  A map is more than pixels</h2><div class="passage" data-key="input"><div class="leaf-copy"><h3>A contract for the input</h3>
+<p>I want the reader to inspect a FITS map’s coordinates, unit convention, frequency and footprint before fitting. A catalog location can fall outside the usable area even when it lies inside the rectangular image. That case needs an explicit flag.</p></div><div class="leaf-copy"><h3>Avoiding silent conversions</h3>
+<p>A value per pixel and a value per beam represent different areas. The conversion depends on the geometry and beam convention. If the metadata are missing, the proposed tool should request review instead of choosing an arbitrary scale.</p></div></div>
+    </section>
+<section class="chapter" id="books/radphot/fit" data-label="A sloping sky">
+      <h2>03  A sloping sky</h2><div class="passage" data-key="fit"><div class="leaf-copy"><h3>Separating two components</h3>
+<p>My design fits the source and local background together. I would test it by holding the injected flux fixed and increasing the slope of the background. A systematic change in recovered flux would expose a coupling between the two components.</p></div><div class="leaf-copy"><figure class="chart"><button type="button" class="enlarge" aria-haspopup="dialog"><span class="sr">Enlarge figure. </span><span class="artwork"><img loading="lazy" decoding="async" src="art/radphot/figures/skyfit.svg" width="480" height="310" alt="A Gaussian rises above a sloping background. The vertical distance to that background is the peak amplitude."></span></button></figure>
+<p>Schematic cross-section. The fitted source height is measured above the local baseline. A bright pixel can contain both source and background.</p></div></div>
+    </section>
+<section class="chapter" id="books/radphot/report" data-label="A report someone can question">
+      <h2>04  A report someone can question</h2><div class="passage" data-key="report"><div class="leaf-copy"><h3>Crowded fields</h3>
+<p>I would fit a bright neighbor, subtract its model and inspect the remaining signal at the fainter position. An overly broad subtraction can erase genuine emission. The original cutout, fitted model and residual belong together in the report.</p></div><div class="leaf-copy"><h3>A common identifier</h3>
+<p>The output table, region overlay and diagnostic view should use the same source identifier. I want a reviewer to be able to start with a suspicious row and find the exact sky position, assumptions and residual behind it.</p></div></div>
+    </section>
+<section class="chapter" id="books/radphot/tests" data-label="Testing before release">
+      <h2>05  Testing before release</h2><div class="passage" data-key="tests"><div class="leaf-copy"><h3>Hide the injected answer</h3>
+<p>I would give the fitter synthetic maps without the input fluxes, then score bias and interval coverage against the hidden truth. Single sources, overlapping pairs, blank fields and sloping backgrounds would test different failure modes.</p></div><div class="leaf-copy"><h3>What remains to verify</h3>
+<p>The examples describe the software design. A performance claim needs a versioned implementation, a documented input example and a rerunnable test record. This work is separate from the receiver hardware and the effort to reproduce an existing COMAP measurement.</p></div></div>
+    </section>
+    <a class="article-return" href="#shelf/radphot">← Back to shelf</a>
+  </article>
+  </section>
+</main>
+<dialog aria-labelledby="panel-heading">
+  <header><h2 id="panel-heading"></h2><form method="dialog"><button aria-label="Close">Close</button></form></header>
+  <div data-body="index"><a class="entry" href="#books/exoplanet-finder" data-index="0"><span>I</span><span><b>Exoplanet Finder</b>Which planets return when I give the search a longer view?</span><span>↗</span></a><a class="entry" href="#books/mars-terrain" data-index="1"><span>II</span><span><b>Mars Rover Segmentation</b>Where does the rover’s map confuse sand with rock?</span><span>↗</span></a><a class="entry" href="#books/household-memory" data-index="2"><span>III</span><span><b>A Memory System for a House, Not a User</b>How should one assistant remember two conflicting preferences?</span><span>↗</span></a><a class="entry" href="#books/comap-radio-reproducibility" data-index="3"><span>IV</span><span><b>COMAP Radio Reproducibility</b>What would it take to reproduce one flux estimate from end to end?</span><span>↗</span></a><a class="entry" href="#books/quiet-counts" data-index="4"><span>V</span><span><b>Quiet Counts</b>How quickly does a qubit lose phase coherence as magnetic flux changes?</span><span>↗</span></a><a class="entry" href="#books/soft-finger" data-index="5"><span>VI</span><span><b>Soft Finger Motion Capture</b>How much can framing alone improve a bend measurement?</span><span>↗</span></a><a class="entry" href="#books/numerical-methods" data-index="6"><span>VII</span><span><b>Numerical Methods</b>Can a solver pass a test even when a stage is wrong?</span><span>↗</span></a><a class="entry" href="#books/market-replay" data-index="7"><span>VIII</span><span><b>Prediction Market Replay</b>How much of a simulated result comes from the execution rule?</span><span>↗</span></a><a class="entry" href="#books/radio-astronomy" data-index="8"><span>IX</span><span><b>Radio Astronomy</b>What connects a cold receiver to a brightness measurement?</span><span>↗</span></a><a class="entry" href="#books/radphot" data-index="9"><span>X</span><span><b>Radphot</b>Would a bright peak still look convincing on an empty patch of sky?</span><span>↗</span></a></div>
+  <div data-body="figure" hidden>
+    <div class="layer-switch" role="group" aria-label="Image layer"><button type="button">Photo</button><button type="button">Experts</button><button type="button">Model</button></div>
+    <div class="figure-window"></div>
+    <div class="terrain-key"><span style="--key:#da6a41">Soil</span><span style="--key:#2cb8b3">Bedrock</span><span style="--key:#fbca53">Sand</span><span style="--key:#b47ffb">Big rock</span></div>
+    <p class="figure-note"></p>
+  </div>
+  <div data-body="contact" hidden><p><a href="https://www.linkedin.com/in/vasu-khan" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></p>
+    <p><a href="https://github.com/vasukhan" target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a></p>
+  </div>
+  <div data-body="credits" hidden>
+    <p>The light in this room was path traced in Blender Cycles and baked. Shadows and reflections from the books are ray traced as they move.</p>
+    <ul>
+      <li>Roses, vase and acrylic desk piece: modeled in code for this page</li>
+      <li>Wood and plaster scans: ambientCG (CC0)</li>
+      <li>Paper, page and hardcover recordings: Ben Burnes (CC0)</li>
+      <li>Book handling recordings: Kenney (CC0)</li>
+      <li>Room recording: Freesound 426767 (CC0)</li>
+      <li>Piano, guitar and bass notes: Meta Open Sound (CC0), arranged for this page</li>
+      <li>Type: EB Garamond (OFL). Rendering: three.js (MIT)</li>
+    </ul>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-25 75 400 400">
+<defs>
+<filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+<feTurbulence type="fractalNoise" baseFrequency="0.45" numOctaves="3" result="noise"/>
+<feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<g id="motif">
+<path d="M56 421 V355 A199 199 0 0 1 255 156h47" stroke="#463f38" stroke-width="1.55" fill="none" />
+<path d="M60.5 421 V355 A194.5 194.5 0 0 1 255 160.5h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M65 421 V355 A190 190 0 0 1 255 165h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M69.5 421 V355 A185.5 185.5 0 0 1 255 169.5h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M74 421 V355 A181 181 0 0 1 255 174h47" stroke="#463f38" stroke-width="1.55" fill="none" />
+<path d="M78.5 421 V355 A176.5 176.5 0 0 1 255 178.5h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M83 421 V355 A172 172 0 0 1 255 183h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M87.5 421 V355 A167.5 167.5 0 0 1 255 187.5h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M92 421 V355 A163 163 0 0 1 255 192h47" stroke="#463f38" stroke-width="1.55" fill="none" />
+<path d="M96.5 421 V355 A158.5 158.5 0 0 1 255 196.5h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M101 421 V355 A154 154 0 0 1 255 201h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M105.5 421 V355 A149.5 149.5 0 0 1 255 205.5h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M110 421 V355 A145 145 0 0 1 255 210h47" stroke="#463f38" stroke-width="1.55" fill="none" />
+<path d="M114.5 421 V355 A140.5 140.5 0 0 1 255 214.5h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M119 421 V355 A136 136 0 0 1 255 219h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M123.5 421 V355 A131.5 131.5 0 0 1 255 223.5h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M128 421 V355 A127 127 0 0 1 255 228h47" stroke="#463f38" stroke-width="1.55" fill="none" />
+<path d="M132.5 421 V355 A122.5 122.5 0 0 1 255 232.5h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M137 421 V355 A118 118 0 0 1 255 237h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M141.5 421 V355 A113.5 113.5 0 0 1 255 241.5h47" stroke="#463f38" stroke-width="0.75" fill="none" />
+<path d="M100 371L144 245L260 200" stroke="#463f38" stroke-width="1.4" fill="none" />
+<circle cx="100" cy="371" r="14" fill="#463f38" />
+<circle cx="100" cy="371" r="9" fill="none" stroke="#faf5e7" stroke-width=".7"/>
+<circle cx="144" cy="245" r="14" fill="#463f38" />
+<circle cx="144" cy="245" r="9" fill="none" stroke="#faf5e7" stroke-width=".7"/>
+<circle cx="260" cy="200" r="14" fill="#463f38" />
+<circle cx="260" cy="200" r="9" fill="none" stroke="#faf5e7" stroke-width=".7"/>
+</g>
+</defs>
+<g filter="url(#rough)">
+<use href="#motif" opacity=".86"/>
+<use href="#motif" transform="translate(.75 -.7)" opacity=".22"/>
+</g>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+<rect x="34" y="34" width="652" height="832" stroke="#29464a" stroke-width="1.4"/>
+<rect x="47" y="47" width="626" height="806" stroke="#78938a" stroke-opacity=".65"/>
+<path d="M74 158C197 94 491 96 646 160M74 191C205 130 499 129 646 190M77 224C224 166 505 163 644 219" stroke="#6f9690" stroke-opacity=".52" stroke-width="1.2"/>
+<path d="M93 286H627M93 306H627M93 326H627M93 346H627M93 366H627" stroke="#78938a" stroke-opacity=".32"/>
+<path d="M125 261V385M180 261V385M235 261V385M290 261V385M345 261V385M400 261V385M455 261V385M510 261V385M565 261V385" stroke="#78938a" stroke-opacity=".26"/>
+<path d="M357 300V352M337 320H377M343 306L371 334M371 306L343 334" stroke="#314f50" stroke-width="2"/>
+<circle cx="357" cy="326" r="29" stroke="#4f8680" stroke-width="1.5"/>
+<circle cx="357" cy="326" r="51" stroke="#4f8680" stroke-opacity=".55"/>
+<circle cx="357" cy="326" r="82" stroke="#4f8680" stroke-opacity=".35"/>
+<circle cx="357" cy="326" r="5" fill="#d5a55e" stroke="none"/>
+<path d="M183 671Q264 566 369 571Q471 578 536 681" stroke="#29464a" stroke-width="4"/>
+<path d="M207 669Q267 589 366 594Q454 599 512 672" stroke="#6f9690" stroke-width="2"/>
+<path d="M202 674L281 691L435 691L516 674M279 691L336 745M436 691L387 745M336 745H387M361 594L360 535M360 535L351 548M360 535L369 548" stroke="#29464a" stroke-width="3"/>
+<path d="M93 750C175 715 243 725 303 749C373 777 438 778 510 747C551 729 590 726 627 740" stroke="#6f9690" stroke-width="2"/>
+<path d="M93 776C172 749 243 753 303 774C373 799 442 801 510 775C554 758 589 755 627 766" stroke="#6f9690" stroke-opacity=".64" stroke-width="1.5"/>
+<g fill="#29464a"><circle cx="136" cy="111" r="2"/><circle cx="592" cy="124" r="2.5"/><circle cx="562" cy="247" r="1.8"/><circle cx="148" cy="231" r="1.6"/><circle cx="599" cy="455" r="2"/><circle cx="119" cy="507" r="1.7"/></g>
+<path d="M120 811H600M160 821H560" stroke="#29464a" stroke-opacity=".45"/>
+</svg>
