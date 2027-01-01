@@ -13,17 +13,31 @@
   var d=document,q=location.search,still=/[?&]still\b/.test(q),pick=window.pick=Math.random();
   try{if(sessionStorage.getItem('room')==='still')still=true;}catch(e){}
   window.still=still;
+  window.spineDrawings={"art/exoplanet-finder/emblem.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y1ZTQ5OCIgc3Ryb2tlLXdpZHRoPSIxLjMiIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTYiIGZpbGw9IiNmNWU0OTgiLz48Y2lyY2xlIGN4PSIyNSIgY3k9IjE3IiByPSI2IiBmaWxsPSIjMjAyYjIwIi8+PC9zdmc+Cg==","art/mars-terrain/emblem.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPGNpcmNsZSBjeD0iMjUiIGN5PSIxNCIgcj0iNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjJjZmE2IiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8cGF0aCBkPSJNMyAyNFExMiAxNiAyMCAyM1QzNyAyM00zIDMwUTEyIDIyIDIwIDI5VDM3IDI5IiBzdHJva2U9IiNmMmNmYTYiIHN0cm9rZS13aWR0aD0iMS44IiBmaWxsPSJub25lIi8+Cjwvc3ZnPgo=","art/household-memory/emblem.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNkMmVkY2IiIHN0cm9rZS13aWR0aD0iMS42Ij48cGF0aCBkPSJNMyAxOCAyMCA1bDE3IDEzIE03IDE3djE3aDI2VjE3IE0xNiAzNFYyM2g4djExIE0xMiAxNmw4LTYgOCA2Ii8+PGNpcmNsZSBjeD0iMjAiIGN5PSIxNyIgcj0iMiIvPjwvZz48L3N2Zz4K","art/comap-radio-reproducibility/emblem.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NCIgc3Ryb2tlPSIjYzlkZGIwIiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSIzNyIgc3Ryb2tlPSIjYzlkZGIwIiBzdHJva2Utb3BhY2l0eT0iLjQ1Ii8+CjxwYXRoIGQ9Ik0yNCA2MVE0OSA3NyA3NSA1OE0yOSA1OVE0OSA2OSA2OSA1NyIgc3Ryb2tlPSIjZTBkOGFjIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTI5IDU5TDQ0IDM4TTY5IDU3TDU1IDM4TTQ0IDM4SDU2TTQ1IDM4TDQ4IDU4TTU1IDM4TDUyIDU4IiBzdHJva2U9IiNlMGQ4YWMiIHN0cm9rZS13aWR0aD0iMS43Ii8+CjxwYXRoIGQ9Ik01MCAzNFYyM001MCAyM0w0NyAyN001MCAyM0w1MyAyN003MiAzNFE4MiA0MyA3OCA1M003OCAzNFE5MSA0NiA4NCA2MCIgc3Ryb2tlPSIjN2ZjMmI1IiBzdHJva2Utd2lkdGg9IjEuNCIvPgo8Y2lyY2xlIGN4PSI1MCIgY3k9IjE5IiByPSIyLjIiIGZpbGw9IiNmMmU4YmEiIHN0cm9rZT0ibm9uZSIvPgo8L3N2Zz4K","art/quiet-counts/emblem.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIGZpbGw9Im5vbmUiIHJvbGU9ImltZyI+PHRpdGxlPlBoYXNlIGRpYWw8L3RpdGxlPjxkZXNjPjwvZGVzYz48ZWxsaXBzZSBjeD0iNTAuMDAiIGN5PSI1MC4wMCIgcng9IjQ0LjAwIiByeT0iNDQuMDAiIHRyYW5zZm9ybT0icm90YXRlKDAuMDAgNTAuMDAgNTAuMDApIiBzdHJva2U9IiNmZmRmYWIiIHN0cm9rZS13aWR0aD0iMi41IiBvcGFjaXR5PSIxLjAwIi8+PGVsbGlwc2UgY3g9IjUwLjAwIiBjeT0iNTAuMDAiIHJ4PSIzNi4wMCIgcnk9IjE3LjAwIiB0cmFuc2Zvcm09InJvdGF0ZSg0Mi4wMCA1MC4wMCA1MC4wMCkiIHN0cm9rZT0iI2ZmZGZhYiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxLjAwIi8+PGVsbGlwc2UgY3g9IjUwLjAwIiBjeT0iNTAuMDAiIHJ4PSIzNi4wMCIgcnk9IjE3LjAwIiB0cmFuc2Zvcm09InJvdGF0ZSgxMzguMDAgNTAuMDAgNTAuMDApIiBzdHJva2U9IiNmZmRmYWIiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMS4wMCIvPjxjaXJjbGUgY3g9IjUwLjAwIiBjeT0iNTAuMDAiIHI9IjguMDAiIGZpbGw9IiNmNzljNzAiIHN0cm9rZT0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxIi8+PHBhdGggZD0iTTIgNTBIMjVNNzUgNTBIOTgiIHN0cm9rZT0iI2ZmZGZhYiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIxIiAvPjwvc3ZnPgo=","art/soft-finger/emblem.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2Y4ZGJiYyIgc3Ryb2tlLXdpZHRoPSIxLjMiIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggc3Ryb2tlLXdpZHRoPSIyIiBkPSJNNCAzNlYzMFE0IDQgMzAgNEgzNk05IDM2VjMwUTkgOSAzMCA5SDM2TTE0IDM2VjMwUTE0IDE0IDMwIDE0SDM2TTE5IDM2VjMwUTE5IDE5IDMwIDE5SDM2Ii8+PC9zdmc+Cg==","art/numerical-methods/emblem.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2YyZTNiZCIgc3Ryb2tlLXdpZHRoPSIxLjMiIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZD0iTTIgMzVMMzggN00yIDI5TDM4IDE0TTIgMjNMMzggMjFNMiAxN0wzOCAyOE0yIDExTDM4IDM1Ii8+PC9zdmc+Cg==","art/market-replay/emblem.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIj4KPHBhdGggZD0iTTQgMjlIMTFWMjJIMThWMjZIMjVWMTNIMzYiIHN0cm9rZT0iI2U4Yzk4YSIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik00IDE4SDM2IiBzdHJva2U9IiNlOGM5OGEiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtZGFzaGFycmF5PSIxLjUgNCIvPgo8Y2lyY2xlIGN4PSIyNSIgY3k9IjE4IiByPSIzIiBmaWxsPSIjZThjOThhIiBzdHJva2U9Im5vbmUiLz4KPC9zdmc+Cg==","art/radio-astronomy/emblem.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI0MWUxOCIgc3Ryb2tlLXdpZHRoPSIxLjMiIHZpZXdCb3g9IjAgMCA0MCA0MCI+PHBhdGggZD0iTTIgMThxOSAtMTQgMTggMHQxOCAwTTIgMjNxOSAtMTQgMTggMHQxOCAwTTIgMjhxOSAtMTQgMTggMHQxOCAwTTIgMzNxOSAtMTQgMTggMHQxOCAwIi8+PC9zdmc+Cg==","art/radphot/emblem.svg":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZTBhZiIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iNCIgZmlsbD0iI2ZmZTBhZiIgc3Ryb2tlPSJub25lIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTEsMjBMMTIsMjAiIHN0cm9rZT0iI2ZmZTBhZiIgc3Ryb2tlLXdpZHRoPSIxLjQiIGZpbGw9Im5vbmUiLz4KPHBhdGggZD0iTTI4LDIwTDM5LDIwIiBzdHJva2U9IiNmZmUwYWYiIHN0cm9rZS13aWR0aD0iMS40IiBmaWxsPSJub25lIi8+CjxwYXRoIGQ9Ik0yMCwxTDIwLDEyIiBzdHJva2U9IiNmZmUwYWYiIHN0cm9rZS13aWR0aD0iMS40IiBmaWxsPSJub25lIi8+CjxwYXRoIGQ9Ik0yMCwyOEwyMCwzOSIgc3Ryb2tlPSIjZmZlMGFmIiBzdHJva2Utd2lkdGg9IjEuNCIgZmlsbD0ibm9uZSIvPgo8L3N2Zz4K"};
+  function roomTextures(names){
+    const archive={"asset":"baked/room-f9b8b7ac5e65.bin","sizes":[75954,113606,4016,30818,205890,7768,8316,110788,100808,68024,33540,17416,88472,178002,100998,133672]};
+    if(!archive)return; // The unbundled editor reads individual images.
+    const controller=new AbortController();
+    let timer=setTimeout(()=>controller.abort(),6000);
+    const total=archive.sizes.reduce((a,b)=>a+b,0);
+    const pack=fetch(archive.asset,{signal:controller.signal}).then(async r=>{
+      if(!r.ok)return null;
+      clearTimeout(timer);
+      timer=setTimeout(()=>controller.abort(),24000);
+      const body=await r.blob();
+      return body.size===total?body:null;
+    }).catch(()=>null).finally(()=>clearTimeout(timer));
+    let offset=0;
+    names.forEach((name,i)=>{
+      const start=offset,end=offset+=archive.sizes[i];
+      const mime=name.endsWith('.jpg')?'image/jpeg':'image/webp';
+      window.roomImages.set(name,pack.then(b=>b?.slice(start,end,mime)));
+    });
+  }
   function early(rel,as,list){
+    if(as==='fetch')return roomTextures(list);
     list.forEach(function(u){
-      if(as==='fetch'){
-        // Consume each body immediately. A streaming preload can otherwise
-        // lose the body before the scene requests it on a slow connection.
-        const controller=new AbortController();
-        const timeout=setTimeout(()=>controller.abort(),12000);
-        window.roomImages.set(u,fetch(u,{signal:controller.signal,priority:'low'})
-          .then(r=>r.ok?r.blob():null).catch(()=>null).finally(()=>clearTimeout(timeout)));
-        return;
-      }
+      if(window.spineDrawings[u])return;
       var l=d.createElement('link');l.rel=rel;if(as)l.as=as;
       if(rel==='modulepreload')l.fetchPriority='high';
       l.href=u;d.head.appendChild(l);
@@ -39,7 +53,7 @@
     early('modulepreload','',['photos-7EZ7NZRT.js']);
   }
   if(still||!window.WebGL2RenderingContext){window.still=true;return preloadPhotos();}
-  early('modulepreload','',["room-VPI43GEI.js"]);
+  early('modulepreload','',["room-B7WGDNGJ.js"]);
   // Give the module a head start before the texture requests. Skip the
   // texture downloads entirely on a device using the photograph layout.
   window.startRoom=()=>{
@@ -200,7 +214,7 @@ if(window.startRoom){
   if(!document.hidden)await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   window.startRoom();
 }
-window.still?photos():import('./room-VPI43GEI.js').catch(e=>{console.error(e);return photos();});
+window.still?photos():import('./room-B7WGDNGJ.js').catch(e=>{console.error(e);return photos();});
 </script>
 </head>
 <body>
