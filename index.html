@@ -18,7 +18,10 @@
       if(as==='fetch'){
         // Consume each body immediately. A streaming preload can otherwise
         // lose the body before the scene requests it on a slow connection.
-        window.roomImages.set(u,fetch(u,{priority:'low'}).then(r=>r.ok?r.blob():null).catch(()=>null));
+        const controller=new AbortController();
+        const timeout=setTimeout(()=>controller.abort(),12000);
+        window.roomImages.set(u,fetch(u,{signal:controller.signal,priority:'low'})
+          .then(r=>r.ok?r.blob():null).catch(()=>null).finally(()=>clearTimeout(timeout)));
         return;
       }
       var l=d.createElement('link');l.rel=rel;if(as)l.as=as;
@@ -35,8 +38,10 @@
     if(!/^#(books|shelf)\//.test(location.hash))early('preload','image',['stills/about.webp','about/paper.webp','about/portrait.webp']);
     early('modulepreload','',['photos-7EZ7NZRT.js']);
   }
-  if(still)return preloadPhotos();
-  early('modulepreload','',["room-GR6U5XQO.js"]);
+  if(still||!window.WebGL2RenderingContext){window.still=true;return preloadPhotos();}
+  early('modulepreload','',["room-VPI43GEI.js"]);
+  // Give the module a head start before the texture requests. Skip the
+  // texture downloads entirely on a device using the photograph layout.
   window.startRoom=()=>{
     // Probe the actual canvas after the bookplate paints. These context
     // attributes match the renderer so it can reuse the same WebGL context.
@@ -72,8 +77,7 @@ a{color:inherit}
     linear-gradient(133deg,#2b3928,#1d3026 50%,#122820);
   transition:opacity .24s ease-out;
 }
-#wait::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.075;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='154' height='154'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h154v154H0z'/%3E%3C/svg%3E")}
+#wait::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.035;background-image:var(--paper-grain,none)}
 html:not(.loading) #wait{opacity:0;pointer-events:none}
 .bookplate{text-align:center;transform:translateY(-3vh)}
 .leaves{display:block;width:clamp(72px,10vh,92px);margin:0 auto 24px;color:#dec185;overflow:visible}
@@ -196,7 +200,7 @@ if(window.startRoom){
   if(!document.hidden)await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   window.startRoom();
 }
-window.still?photos():import('./room-GR6U5XQO.js').catch(e=>{console.error(e);return photos();});
+window.still?photos():import('./room-VPI43GEI.js').catch(e=>{console.error(e);return photos();});
 </script>
 </head>
 <body>
@@ -214,6 +218,20 @@ window.still?photos():import('./room-GR6U5XQO.js').catch(e=>{console.error(e);re
   <a id="load-help" hidden href="?still">Open without 3D</a>
 </div>
 <script>
+  // A tiny repeating tile avoids running a turbulence filter over the viewport.
+  (()=>{
+    const tile=document.createElement('canvas');
+    tile.width=tile.height=64;
+    const ctx=tile.getContext('2d',{willReadFrequently:true});
+    if(!ctx)return;
+    const noise=ctx.createImageData(64,64);
+    for(let i=0;i<noise.data.length;i+=4){
+      noise.data[i]=noise.data[i+1]=noise.data[i+2]=Math.floor(Math.random()*256);
+      noise.data[i+3]=255;
+    }
+    ctx.putImageData(noise,0,0);
+    document.getElementById('wait').style.setProperty('--paper-grain','url('+tile.toDataURL()+')');
+  })();
   // Never force a visitor off the 3D version on a slow connection.
   setTimeout(()=>{
     const link=document.getElementById('load-help');
