@@ -50,10 +50,10 @@
   }
   function preloadPhotos(){
     if(!/^#(books|shelf)\//.test(location.hash))early('preload','image',['stills/about.webp','about/paper.webp','about/portrait.webp']);
-    early('modulepreload','',['photos-7EZ7NZRT.js']);
+    early('modulepreload','',['photos-LBMOADSO.js']);
   }
   if(still||!window.WebGL2RenderingContext){window.still=true;return preloadPhotos();}
-  early('modulepreload','',["room-B7WGDNGJ.js"]);
+  early('modulepreload','',["room-OQEIBN2S.js"]);
   // Give the module a head start before the texture requests. Skip the
   // texture downloads entirely on a device using the photograph layout.
   window.startRoom=()=>{
@@ -111,6 +111,17 @@ nav button,.turn-nav button,.shelf-controls button{min-height:44px;text-underlin
 nav button:hover,.turn-nav button:not(:disabled):hover,.shelf-controls button:not(.open):not(:disabled):hover{text-decoration:underline}
 .icon{width:32px;display:grid;place-items:center}.icon svg{width:23px;height:23px;filter:drop-shadow(0 0 5px #0006)}
 .light-room .icon svg{filter:none}
+.help{position:relative;width:32px;display:grid;place-items:center;text-shadow:inherit;transition:opacity .45s,visibility .45s}
+.about .help{opacity:0;visibility:hidden;pointer-events:none}
+.help>svg{filter:drop-shadow(0 1px 3px #0005);transition:transform .2s}
+.light-room .help>svg,.text-only .help>svg{filter:none}
+.help:is(:hover,:focus-visible)>svg{transform:scale(1.09)}
+.help-tip{
+  position:absolute;top:calc(50% + 13px);left:calc(50% - 6px);display:flex;align-items:flex-end;gap:4px;
+  white-space:nowrap;font:italic 18px/1 var(--serif);pointer-events:none;
+  opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .45s,visibility .45s,transform .45s
+}
+.help.inviting .help-tip{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 .icon[aria-pressed=false]{opacity:.6}.icon[aria-pressed=false] .waves,.icon[aria-pressed=true] .quiet{display:none}
 .titles{position:fixed;top:clamp(74px,11.5vh,132px);left:0;right:0;height:1.3em;font-size:clamp(34px,5.4vh,62px);letter-spacing:-.025em;-webkit-mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(90deg,#0000,#000 16%,#000 84%,#0000);text-shadow:var(--shade);pointer-events:none}
 .titles button{position:absolute;left:50%;top:0;white-space:nowrap;line-height:1.2;will-change:transform;pointer-events:auto}
@@ -211,6 +222,21 @@ dialog h2{font:400 36px/1.1 var(--serif);letter-spacing:-.02em;margin:0}dialog f
 dialog [data-body]{padding:0 30px 30px}
 .entry{display:grid;grid-template-columns:2.4em 1fr auto;gap:4px;padding:9px 0;border-top:1px solid #d5cab0;text-decoration:none}.entry b{display:block;font-weight:400;font-size:23px;line-height:1.2}.entry>span:first-child{font-style:italic;padding-top:3px}.entry:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 dialog ul{padding-left:1.1em;margin:.6em 0 0}dialog li{margin:.3em 0}
+dialog[data-kind=help]{width:min(540px,calc(100vw - 32px))}
+dialog [data-body=help]{font-size:18px;line-height:1.3;padding-bottom:18px}
+.still .interactive-only,body:not(.still) .still-only{display:none}
+[data-body=help] p{margin:0}
+.help-intro{font-size:1.09em}
+[data-body=help] b{font-weight:400;font-style:italic}
+.guide{margin:18px 0 13px;padding:0;list-style:none;counter-reset:step;border-bottom:1px solid #cfc3a8}
+.guide li{position:relative;margin:0;padding:11px 0 13px 36px;border-top:1px solid #cfc3a8;counter-increment:step}
+.guide li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:12px;font-style:italic;color:#845632}
+.guide h3{font:400 1.24em/1.15 var(--serif);letter-spacing:-.015em;margin:0 0 3px}
+.guide p{color:#484438}
+.help-sound,.credits summary{font-style:italic}
+.credits{margin-top:7px;font-size:.94em;color:#65533b}
+.credits summary{width:fit-content;cursor:pointer;padding:6px 0}
+.credits summary:hover{text-decoration:underline;text-underline-offset:4px}
 dialog[data-kind=figure]{width:min(980px,calc(100vw - 32px))}
 .figure-window{position:relative}.figure-window img{display:block;width:100%;height:auto;max-height:62vh;object-fit:contain}.figure-window.scene{width:min(100%,62vh);margin:auto;aspect-ratio:1}.figure-window.scene img{position:absolute;inset:0;height:100%;max-height:none;object-fit:fill}.figure-window .mask{opacity:.67;image-rendering:pixelated}.figure-window.raster img{image-rendering:pixelated}.figure-window img[hidden]{display:none}
 .layer-switch{display:flex;gap:20px;justify-content:center;margin-bottom:8px}.layer-switch button{min-height:44px;opacity:.65}.layer-switch [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:5px}.layer-switch[hidden],.terrain-key[hidden]{display:none}
@@ -218,16 +244,25 @@ dialog[data-kind=figure]{width:min(980px,calc(100vw - 32px))}
 .loading .mast,.loading main,.loading #introduction :is(button,.hint){opacity:0;visibility:hidden;pointer-events:none}
 .plain #room{display:none}.plain,.plain body{overflow:auto}
 body.plain{overflow:auto;background:#f3ecdc;color:#29281f}.plain .scroll{display:block;padding:120px 20px}.plain article{display:block!important}.plain .titles,.plain .shelf-controls,.plain .turn-nav,.plain #introduction button,.plain nav{display:none}
-@media(max-width:720px){.hint{right:0;left:0;text-align:center;bottom:78px}#replay{bottom:14px;font-size:17px}.identity span{display:none}.titles{font-size:30px;top:92px}nav{gap:15px;font-size:18px}.mast{padding-top:12px}.identity a{font-size:25px}nav [data-panel=credits]{display:none}.turn-nav{font-size:17px}#folio{min-width:0}}
+@media(max-width:720px){.hint{right:0;left:0;text-align:center;bottom:78px}#replay{bottom:14px;font-size:17px}.identity span{display:none}.titles{font-size:30px;top:92px}nav{gap:15px;font-size:18px}.mast{padding-top:12px}.identity a{font-size:25px}.turn-nav{font-size:17px}#folio{min-width:0}}
+@media(max-width:490px){
+  .mast{gap:8px}nav{gap:clamp(5px,1.8vw,9px);font-size:16.5px}
+  .identity a{font-size:22px}nav :is(.help,.icon){width:29px}
+  .help-tip{font-size:17px}
+  dialog[data-kind=help]>header{padding:12px 18px 6px;align-items:center;gap:10px}
+  dialog[data-kind=help] h2{font-size:clamp(24px,7.3vw,30px)}
+  dialog [data-body=help]{padding:0 18px 12px;font-size:17px}
+  .guide li{padding-left:29px}
+}
 @media(max-width:460px){#replay{padding:0 11px;gap:5px}#skip-intro{font-size:19px;bottom:18px}}
 @media(max-width:395px){#replay{padding:0 8px;gap:3px;left:12px}}
 @media(max-width:359px){#replay{width:44px;padding:0}#replay svg{width:20px;height:20px}#replay span{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#replay,#skip-intro,.leaf{display:none}}
-@media(max-width:430px){.identity a{font-size:22px}nav{gap:9px;font-size:16.5px}nav .icon{width:28px;padding-left:0;padding-right:0}}
+@media(max-width:384px){.identity #home{font-size:0}.identity #home::before{content:"VK";font-size:23px;font-style:italic}}
 /* Without a graphics card: photographs of the room, and every project as an article. */
 .shot{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s;cursor:pointer}.shot.on{opacity:1}
 @media (max-aspect-ratio:11/10){.still{background:color-mix(in srgb,var(--sky) 78%,#000)}.still .shelf-controls button:not(.open){color:var(--type);text-shadow:none}.shot{top:47%;height:88vw;transform:translateY(-50%);mask-image:linear-gradient(#0000,#000 12% 88%,#0000);-webkit-mask-image:linear-gradient(#0000,#000 12% 88%,#0000)}}
-.still :is(#room,.icon,#skip-intro,#replay,.hint,.turn-nav){display:none}
+.still :is(#room,#skip-intro,#replay,.hint,.turn-nav){display:none}
 .still-print{display:none}
 .about .still-print.printed{
   display:grid;place-items:center;position:fixed;inset:0;cursor:pointer;
@@ -241,15 +276,32 @@ body.plain{overflow:auto;background:#f3ecdc;color:#29281f}.plain .scroll{display
 </style>
 <script id="collection" type="application/json">{"author":"Vasu Khan","books":[{"id":"exoplanet-finder","title":"Exoplanet Finder","palette":{"sky":"#323b27","surround":"#383f29","shade":"#22291a","glow":"#878347","haze":"#1c4441","type":"#f5e498","text":"#efeed8","binding":"#202b20","foil":"#f5e498"},"spineHeight":0.965,"thickness":73,"face":["Exoplanet","Finder"],"numeral":"I","spine":"Exoplanet Finder","material":"linen-green","jacket":"art/exoplanet-finder/cover.svg","emblem":"art/exoplanet-finder/emblem.svg","moved":{"kepler-data/split":"results","methodology/motion":"limitations","methodology/pixels":"limitations","results/quarters":"methodology","limitations/depth":"results","limitations/longer-watch":"methodology","limitations/unmatched":"sources","sources/explore":"sources"}},{"id":"mars-terrain","title":"Mars Rover Segmentation","palette":{"sky":"#3b2219","surround":"#45281d","shade":"#2a1811","glow":"#c8764a","haze":"#5a3a4a","type":"#f6dcc0","text":"#f8ebdc","binding":"#8a4a2e","foil":"#f2cfa6"},"spineHeight":0.958,"thickness":79,"face":["Mars Rover","Segmentation"],"numeral":"II","spine":"Mars Rover Segmentation","material":"worn-cloth-tan","jacket":"art/mars-terrain/cover.svg","emblem":"art/mars-terrain/emblem.svg","moved":{"data/sampling":"data","failures/slope":"failures"}},{"id":"household-memory","title":"A Memory System for a House, Not a User","palette":{"sky":"#102a2b","surround":"#163437","shade":"#0c2024","glow":"#408f87","haze":"#34576a","type":"#d6eee5","text":"#e4f3e8","binding":"#285e5b","foil":"#d2edcb"},"spineHeight":0.966,"thickness":67,"face":["A Memory System","for a House"],"numeral":"III","spine":"A Memory System for a House","material":"linen-green","jacket":"art/household-memory/cover.svg","emblem":"art/household-memory/emblem.svg","was":["home-memory"],"moved":{"decision":"identity","problem":"conflict","records":"actions","conflicts":"architecture","speed":"architecture","testing":"evaluation"}},{"id":"comap-radio-reproducibility","title":"COMAP Radio Reproducibility","palette":{"sky":"#172b30","surround":"#20373a","shade":"#122326","glow":"#569e96","haze":"#355b5e","type":"#d4e4dc","text":"#edf3e9","binding":"#1b353b","foil":"#c9ddb0"},"spineHeight":0.97,"thickness":85,"face":["COMAP Radio","Reproducibility"],"numeral":"IV","spine":"COMAP Radio Reproducibility","material":"buckram-slate","jacket":"art/comap-radio-reproducibility/cover.svg","emblem":"art/comap-radio-reproducibility/emblem.svg","moved":{"directions":"status","baseline/audit":"baseline","synthetic/outcomes":"synthetic"}},{"id":"quiet-counts","title":"Quiet Counts","palette":{"sky":"#302b49","surround":"#39324f","shade":"#1f1d33","glow":"#95666f","haze":"#53558c","type":"#ffdfab","text":"#f3e9ed","binding":"#302b56","foil":"#ffdfab"},"spineHeight":0.985,"thickness":75,"face":["Quiet","Counts"],"numeral":"V","spine":"Quiet Counts","material":"linen-green","jacket":"art/quiet-counts/cover.svg","emblem":"art/quiet-counts/emblem.svg","moved":{"photons/notes":"photons"}},{"id":"soft-finger","title":"Soft Finger Motion Capture","palette":{"sky":"#f9deca","surround":"#f3cdb8","shade":"#e5af9a","glow":"#fff1bd","haze":"#d9979f","type":"#652b25","text":"#48251e","binding":"#942f21","foil":"#f8dbbc"},"spineHeight":0.95,"thickness":63,"face":["Soft Finger","Motion Capture"],"numeral":"VI","spine":"Soft Finger Motion Capture","material":"leather-oxblood","jacket":"art/soft-finger/cover.svg","emblem":"art/soft-finger/emblem.svg"},{"id":"numerical-methods","title":"Numerical Methods","palette":{"sky":"#293952","surround":"#303f5c","shade":"#1e2b42","glow":"#647898","haze":"#664765","type":"#f6e4bd","text":"#faf2e3","binding":"#37455d","foil":"#f2e3bd"},"spineHeight":0.982,"thickness":90,"face":["Numerical","Methods"],"numeral":"VII","spine":"Numerical Methods","material":"buckram-slate","jacket":"art/numerical-methods/cover.svg","emblem":"art/numerical-methods/emblem.svg"},{"id":"market-replay","title":"Prediction Market Replay","palette":{"sky":"#2a2622","surround":"#312c27","shade":"#1d1a17","glow":"#a07a4a","haze":"#4a3a52","type":"#f3dfb8","text":"#f4ece0","binding":"#202123","foil":"#e8c98a"},"spineHeight":0.975,"thickness":69,"face":["Prediction","Market Replay"],"numeral":"VIII","spine":"Prediction Market Replay","material":"matte-black","jacket":"art/market-replay/cover.svg","emblem":"art/market-replay/emblem.svg"},{"id":"radio-astronomy","title":"Radio Astronomy","palette":{"sky":"#ebd2a4","surround":"#e6bf89","shade":"#cca16c","glow":"#fff0ba","haze":"#c68261","type":"#43271e","text":"#412c24","binding":"#b4824e","foil":"#241e18"},"spineHeight":0.924,"thickness":59,"face":["Radio","Astronomy"],"numeral":"IX","spine":"Radio Astronomy","material":"worn-cloth-tan","jacket":"art/radio-astronomy/cover.svg","emblem":"art/radio-astronomy/emblem.svg","moved":{"validation":"measurement"}},{"id":"radphot","title":"Radphot","palette":{"sky":"#153f42","surround":"#19464b","shade":"#0c2b31","glow":"#549891","haze":"#363756","type":"#f9e6b9","text":"#fcf3df","binding":"#104048","foil":"#ffe0af"},"spineHeight":0.997,"thickness":59,"face":["Radphot",""],"numeral":"X","spine":"Radphot","material":"linen-green","jacket":"art/radphot/cover.svg","emblem":"art/radphot/emblem.svg"}]}</script>
 <script type="module">
-const photos=()=>import('./photos-7EZ7NZRT.js');
+const photos=()=>import('./photos-LBMOADSO.js');
 if(window.startRoom){
   if(!document.hidden)await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
   window.startRoom();
 }
-window.still?photos():import('./room-B7WGDNGJ.js').catch(e=>{console.error(e);return photos();});
+window.still?photos():import('./room-OQEIBN2S.js').catch(e=>{console.error(e);return photos();});
 </script>
 </head>
 <body>
+<script>
+  // Keep the first gesture even when it lands on the loading screen before
+  // the room module arrives. The player takes over this same audio context.
+  (()=>{
+    const events=new AbortController();
+    let context;
+    function prime(e){
+      if(!e.isTrusted||document.hidden||e.target.closest?.('.music,.sound')||e.metaKey||e.ctrlKey||e.altKey)return;
+      try{if(localStorage.getItem('portfolio.sound')==='off')return;}catch{}
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio)return;
+      try{context??=new Audio();if(context.state!=='running')context.resume().catch(()=>{});}catch{}
+    }
+    for(const event of ['pointerdown','keydown','touchend','click'])addEventListener(event,prime,{capture:true,passive:true,signal:events.signal});
+    window.takeAudioContext=()=>{events.abort();return context;};
+  })();
+</script>
 <canvas id="room" aria-hidden="true"></canvas>
 <div id="wait">
   <div class="bookplate" role="status">
@@ -304,17 +356,26 @@ physics and tech.</p>
   <button id="skip-intro" type="button">Skip intro<svg aria-hidden="true" viewBox="0 0 18 18"><path d="m4 4 7 5-7 5Zm10 0v10"/></svg></button>
   <button class="cue" type="button">Projects<i aria-hidden="true"></i></button>
   <button id="replay" type="button" aria-label="Replay intro"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3.2 8a6 6 0 1 1 1.1 4.7M3 3.8V8h4.2"/></svg><span>Replay intro</span></button>
-  <p class="hint">Click anywhere for sound</p>
+  <p class="hint">Click for sound and music</p>
 </section>
 <header class="mast">
-  <div class="identity"><a href="#shelf" id="home">Vasu Khan</a><span>Physics &amp; computation</span></div>
+  <div class="identity"><a href="#shelf" id="home" aria-label="Vasu Khan">Vasu Khan</a><span>Physics &amp; computation</span></div>
   <nav aria-label="Portfolio">
     <button class="shelf-ui" data-panel="index">Index</button>
     <button class="shelf-ui" id="show-about">About</button>
     <button class="shelf-ui" data-panel="contact">Contact</button>
-    <button class="shelf-ui" data-panel="credits">Credits</button>
+    <button type="button" class="help" data-panel="help" aria-label="How to use the bookshelf" aria-haspopup="dialog" aria-controls="panel">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5"/><path d="M9.1 9.25c.25-1.4 1.38-2.4 3-2.4 1.7 0 2.9 1 2.9 2.45 0 2.57-3 2.35-3 4.75"/><circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>
+      </svg>
+      <span class="help-tip" aria-hidden="true">
+        <svg viewBox="0 0 30 24" width="30" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28 20Q9 22 6 3M1 10l5-7 7 5"/>
+        </svg>Click me
+      </span>
+    </button>
     <button class="back reader-ui">Back to shelf</button>
-    <button type="button" class="icon music" aria-label="Music" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
+    <button type="button" class="icon music" aria-label="Music" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
     <button type="button" class="icon sound" aria-label="Sound" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M15 9q3 3 0 6m3-9q6 6 0 12"/><path class="quiet" d="m16 10 5 5m0-5-5 5"/></svg></button>
   </nav>
 </header>
@@ -680,7 +741,7 @@ physics and tech.</p>
   </article>
   </section>
 </main>
-<dialog aria-labelledby="panel-heading">
+<dialog id="panel" aria-labelledby="panel-heading">
   <header><h2 id="panel-heading"></h2><form method="dialog"><button aria-label="Close">Close</button></form></header>
   <div data-body="index"><a class="entry" href="#books/exoplanet-finder" data-index="0"><span>I</span><span><b>Exoplanet Finder</b>Which planets return when I give the search a longer view?</span><span>↗</span></a><a class="entry" href="#books/mars-terrain" data-index="1"><span>II</span><span><b>Mars Rover Segmentation</b>Where does the rover’s map confuse sand with rock?</span><span>↗</span></a><a class="entry" href="#books/household-memory" data-index="2"><span>III</span><span><b>A Memory System for a House, Not a User</b>How should one assistant remember two conflicting preferences?</span><span>↗</span></a><a class="entry" href="#books/comap-radio-reproducibility" data-index="3"><span>IV</span><span><b>COMAP Radio Reproducibility</b>What would it take to reproduce one flux estimate from end to end?</span><span>↗</span></a><a class="entry" href="#books/quiet-counts" data-index="4"><span>V</span><span><b>Quiet Counts</b>How quickly does a qubit lose phase coherence as magnetic flux changes?</span><span>↗</span></a><a class="entry" href="#books/soft-finger" data-index="5"><span>VI</span><span><b>Soft Finger Motion Capture</b>How much can framing alone improve a bend measurement?</span><span>↗</span></a><a class="entry" href="#books/numerical-methods" data-index="6"><span>VII</span><span><b>Numerical Methods</b>Can a solver pass a test even when a stage is wrong?</span><span>↗</span></a><a class="entry" href="#books/market-replay" data-index="7"><span>VIII</span><span><b>Prediction Market Replay</b>How much of a simulated result comes from the execution rule?</span><span>↗</span></a><a class="entry" href="#books/radio-astronomy" data-index="8"><span>IX</span><span><b>Radio Astronomy</b>What connects a cold receiver to a brightness measurement?</span><span>↗</span></a><a class="entry" href="#books/radphot" data-index="9"><span>X</span><span><b>Radphot</b>Would a bright peak still look convincing on an empty patch of sky?</span><span>↗</span></a></div>
   <div data-body="figure" hidden>
@@ -692,7 +753,23 @@ physics and tech.</p>
   <div data-body="contact" hidden><p><a href="https://www.linkedin.com/in/vasu-khan" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></p>
     <p><a href="https://github.com/vasukhan" target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a></p>
   </div>
-  <div data-body="credits" hidden>
+  <div data-body="help" hidden>
+    <p class="help-intro">Each book tells the story of one of my projects. Choose a cover or open the <b>Index</b> to see them all.</p>
+    <ol class="guide">
+      <li><h3>Browse the shelf</h3>
+        <p class="interactive-only">Scroll, swipe sideways or use the arrow keys. Select a spine to bring the book forward, then tap its cover to open it.</p>
+        <p class="still-only">Use <b>Previous</b>, <b>Next</b> or the arrow keys to browse. Choose <b>Open book</b> to read the project.</p>
+      </li>
+      <li class="interactive-only"><h3>Jump to a chapter</h3>
+        <p>Each book opens to a table of contents. Select a chapter to start reading. Choose <b>Contents</b> to return to the list.</p>
+      </li>
+      <li><h3>Explore the project</h3>
+        <p class="interactive-only">Drag a page to turn it. Tap a figure to enlarge it. Prefer to scroll? Choose <b>Read as text</b>.</p>
+        <p class="still-only">Scroll through the article and tap any figure to enlarge it. Choose <b>Back to shelf</b> to explore another project.</p>
+      </li>
+    </ol>
+    <p class="help-sound">Use the note to turn music on or off, or the speaker to mute all sound.</p>
+    <details class="credits"><summary>Credits</summary>
     <p>The light in this room was path traced in Blender Cycles and baked. Shadows and reflections from the books are ray traced as they move.</p>
     <ul>
       <li>Roses, vase and acrylic desk piece: modeled in code for this page</li>
@@ -703,6 +780,7 @@ physics and tech.</p>
       <li>Piano, guitar and bass notes: Meta Open Sound (CC0), arranged for this page</li>
       <li>Type: EB Garamond (OFL). Rendering: three.js (MIT)</li>
     </ul>
+    </details>
   </div>
 </dialog>
 </body>
