@@ -155,14 +155,11 @@ body:not(.reading) nav .reader-ui,.reading nav .shelf-ui{display:none}
 }
 .light-room .cue i{filter:drop-shadow(0 1px 2px #fff6d2ab)}
 .cue i::before{content:"";position:absolute;inset:0;background:currentColor;border-radius:inherit;transform-origin:top}
-.cue i::after{
-  content:"";position:absolute;left:50%;bottom:0;width:6px;height:6px;
-  border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateX(-50%) rotate(45deg);
-}
+.cue svg{position:absolute;left:50%;bottom:-3px;transform:translateX(-50%)}
 /* Start a fresh pulse only when the About card has actually landed. */
 @media(prefers-reduced-motion:no-preference){
   html:not(.loading) .about.landed .cue i::before{animation:scroll-down 2.15s ease-in-out .55s infinite both}
-  html:not(.loading) .about.landed .cue i::after{animation:scroll-tip 2.15s ease-in-out .55s infinite both}
+  html:not(.loading) .about.landed .cue svg{animation:scroll-tip 2.15s ease-in-out .55s infinite both}
 }
 @keyframes scroll-down{
   0%{opacity:0;transform:scaleY(.04)}
@@ -171,8 +168,8 @@ body:not(.reading) nav .reader-ui,.reading nav .shelf-ui{display:none}
   74%,100%{opacity:0;transform:translateY(100%) scaleY(0)}
 }
 @keyframes scroll-tip{
-  0%,25%,85%,100%{opacity:.68;transform:translateX(-50%) rotate(45deg)}
-  52%{opacity:1;transform:translate(-50%,3px) rotate(45deg)}
+  0%,25%,85%,100%{opacity:.68;transform:translateX(-50%)}
+  52%{opacity:1;transform:translate(-50%,3px)}
 }
 @media(max-height:620px){.cue{font-size:20px}.cue i{height:18px;margin-top:3px}}
 @media(max-height:480px){.cue{font-size:18px;bottom:3px;min-height:40px}.cue i{height:13px}}
@@ -354,7 +351,11 @@ physics and tech.</p>
     <em>Pure Physics, AI &amp; soft robotics</em><span>Miami, FL</span>
   </div>
   <button id="skip-intro" type="button">Skip intro<svg aria-hidden="true" viewBox="0 0 18 18"><path d="m4 4 7 5-7 5Zm10 0v10"/></svg></button>
-  <button class="cue" type="button">Projects<i aria-hidden="true"></i></button>
+  <button class="cue" type="button">Projects<i aria-hidden="true">
+    <svg width="16" height="11" viewBox="0 0 16 11" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+      <path d="M8 4v3.5M2 2l3.8 4.2Q8 8.8 10.2 6.2L14 2"/>
+    </svg>
+  </i></button>
   <button id="replay" type="button" aria-label="Replay intro"><svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3.2 8a6 6 0 1 1 1.1 4.7M3 3.8V8h4.2"/></svg><span>Replay intro</span></button>
   <p class="hint">Click for sound and music</p>
 </section>
@@ -764,8 +765,8 @@ physics and tech.</p>
         <p>Each book opens to a table of contents. Select a chapter to start reading. Choose <b>Contents</b> to return to the list.</p>
       </li>
       <li><h3>Explore the project</h3>
-        <p class="interactive-only">Drag a page to turn it. Tap a figure to enlarge it. Prefer to scroll? Choose <b>Read as text</b>.</p>
-        <p class="still-only">Scroll through the article and tap any figure to enlarge it. Choose <b>Back to shelf</b> to explore another project.</p>
+        <p class="interactive-only">Drag a page or use the left and right arrow keys to turn pages. Tap a figure to enlarge it. In <b>Read as text</b>, use the up and down arrow keys to scroll.</p>
+        <p class="still-only">Scroll through the article with the up and down arrow keys. Tap a figure to enlarge it. Choose <b>Back to shelf</b> to explore another project.</p>
       </li>
     </ol>
     <p class="help-sound">Use the note to turn music on or off, or the speaker to mute all sound.</p>
